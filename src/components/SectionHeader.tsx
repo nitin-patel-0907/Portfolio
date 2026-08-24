@@ -1,0 +1,77 @@
+import React from 'react';
+
+interface SectionHeaderProps {
+  title: string;
+  subtitle?: string;
+  actionText?: string;
+  actionHref?: string;
+  onActionClick?: () => void;
+  showDivider?: boolean;
+  className?: string;
+  lightMode?: boolean;
+}
+
+export const SectionHeader: React.FC<SectionHeaderProps> = ({
+  title,
+  subtitle,
+  actionText,
+  actionHref,
+  onActionClick,
+  showDivider = true,
+  className = '',
+  lightMode = false
+}) => {
+  return (
+    <div className={`text-center max-w-3xl mx-auto mb-10 ${className}`}>
+      {/* Boxed Title */}
+      <div className={`inline-block border-[3.5px] px-8 py-3 sm:px-12 sm:py-3.5 transition-transform duration-300 hover:scale-[1.02] ${
+        lightMode ? 'border-white text-white' : 'border-[#111111] text-[#111111]'
+      }`}>
+        <h2 className="font-heading font-extrabold text-xl sm:text-2xl tracking-[0.26em] uppercase">
+          {title}
+        </h2>
+      </div>
+
+      {/* Subtitle */}
+      {subtitle && (
+        <p className={`mt-5 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto font-normal ${
+          lightMode ? 'text-zinc-400' : 'text-[#55555c]'
+        }`}>
+          {subtitle}
+        </p>
+      )}
+
+      {/* Editorial Action | ACTION | */}
+      {actionText && (
+        <div className="mt-5">
+          {actionHref ? (
+            <a
+              href={actionHref}
+              className="editorial-action"
+              onClick={onActionClick}
+            >
+              <span className="pipe">|</span> {actionText} <span className="pipe">|</span>
+            </a>
+          ) : (
+            <button
+              type="button"
+              onClick={onActionClick}
+              className="editorial-action"
+            >
+              <span className="pipe">|</span> {actionText} <span className="pipe">|</span>
+            </button>
+          )}
+        </div>
+      )}
+
+      {/* Geometric Glyph Divider: — \\\/// — */}
+      {showDivider && (
+        <div className="editorial-divider">
+          <div className={`line ${lightMode ? 'bg-zinc-700' : 'bg-[#111111]'}`}></div>
+          <div className={`glyphs font-black ${lightMode ? 'text-zinc-400' : 'text-[#111111]'}`}>\\\///</div>
+          <div className={`line ${lightMode ? 'bg-zinc-700' : 'bg-[#111111]'}`}></div>
+        </div>
+      )}
+    </div>
+  );
+};

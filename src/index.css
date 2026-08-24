@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-primary: #dcdcdc;
+    --bg-secondary: #e5e5e5;
+    --bg-card: #f5f5f7;
+    --bg-dark: #0f0f11;
+    --bg-dark-card: #18181b;
+    
+    --text-main: #111111;
+    --text-muted: #55555c;
+    --text-light: #f4f4f5;
+    --text-light-muted: #a1a1aa;
+    
+    --border-dark: #111111;
+    --border-subtle: #c4c4c8;
+    
+    --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    color-scheme: light;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-main);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-heading {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Custom Editorial Box Heading (from screenshots) */
+.editorial-title-box {
+  display: inline-block;
+  border: 3.5px solid var(--border-dark);
+  padding: 12px 42px;
+  background: transparent;
+  transition: all 0.25s ease;
+}
+
+.editorial-title-box h2 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--text-main);
+}
+
+@media (min-width: 768px) {
+  .editorial-title-box {
+    padding: 14px 48px;
+  }
+  .editorial-title-box h2 {
+    font-size: 1.5rem;
+  }
+}
+
+/* Geometric Divider: — \\\/// — */
+.editorial-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 36px auto;
+  color: var(--text-main);
+  opacity: 0.85;
+  user-select: none;
+}
+
+.editorial-divider .line {
+  width: 44px;
+  height: 2px;
+  background-color: var(--text-main);
+}
+
+.editorial-divider .glyphs {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.08em;
+}
+
+/* Bracketed Text Action: | EXPLORE | / | SUBMIT | */
+.editorial-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-main);
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.editorial-action .pipe {
+  font-weight: 300;
+  color: #777777;
+}
+
+.editorial-action:hover {
+  letter-spacing: 0.28em;
+  color: #000000;
+}
+
+/* Diagonal Split Polygon for Hero Right Section */
+.hero-diagonal-clip {
+  clip-path: polygon(14% 0, 100% 0, 100% 100%, 0% 100%);
+}
+
+@media (max-width: 1024px) {
+  .hero-diagonal-clip {
+    clip-path: none;
+  }
+}
+
+/* Bracketed Input Fields (from Screenshot 4) */
+.editorial-input,
+.editorial-textarea {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-left: 3px solid var(--border-dark);
+  border-bottom: 3px solid var(--border-dark);
+  padding: 14px 18px;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-main);
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.editorial-input::placeholder,
+.editorial-textarea::placeholder {
+  color: #66666e;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+}
+
+.editorial-input:focus,
+.editorial-textarea:focus {
+  border-left-color: #000;
+  border-bottom-color: #000;
+  background-color: rgba(255, 255, 255, 0.45);
+  padding-left: 22px;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #dcdcdc;
+}
+::-webkit-scrollbar-thumb {
+  background: #111111;
+  border-radius: 0px;
+}
