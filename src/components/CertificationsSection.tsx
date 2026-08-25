@@ -3,6 +3,7 @@ import { SectionHeader } from './SectionHeader';
 import { CERTIFICATIONS_DATA } from '../data/portfolioData';
 import { Certificate } from '../types';
 import { CertificateVisualCard } from './CertificateVisualCard';
+import { IssuerLogo } from './IssuerLogo';
 import { ExternalLink, ShieldCheck, X } from 'lucide-react';
 
 export const CertificationsSection: React.FC = () => {
@@ -10,6 +11,25 @@ export const CertificationsSection: React.FC = () => {
 
   const azureCert = CERTIFICATIONS_DATA.find((c) => c.badgeType === 'azure') || CERTIFICATIONS_DATA[0];
   const otherCerts = CERTIFICATIONS_DATA.filter((c) => c.id !== azureCert.id);
+
+  const getIssuerType = (cert: Certificate) => {
+    switch (cert.badgeType) {
+      case 'azure':
+        return 'microsoft';
+      case 'gemini':
+        return 'google';
+      case 'tata-forage':
+        return 'tata';
+      case 'aws-forage':
+        return 'aws';
+      case 'hackerrank':
+        return 'hackerrank';
+      case 'tcsion':
+        return 'tcs';
+      default:
+        return 'microsoft';
+    }
+  };
 
   return (
     <section id="certifications" className="py-16 sm:py-24 bg-[#d7d7d7] border-b border-[#c8c8cc]">
@@ -34,9 +54,9 @@ export const CertificationsSection: React.FC = () => {
             {/* Main Azure Details */}
             <div className="lg:col-span-8 p-5 sm:p-6 lg:p-7 flex flex-col justify-between">
               <div>
-                <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                   <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                    <IssuerLogo issuer="microsoft" size={16} />
                     <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-blue-700">
                       // FEATURED CLOUD ACCREDITATION
                     </span>
@@ -79,7 +99,8 @@ export const CertificationsSection: React.FC = () => {
 
               {/* Action Buttons */}
               <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-black/10">
-                <div className="text-[11px] font-mono text-[#55555c] self-start sm:self-auto">
+                <div className="text-[11px] font-mono text-[#55555c] self-start sm:self-auto flex items-center gap-1.5">
+                  <IssuerLogo issuer="microsoft" size={14} />
                   <span>ID: </span>
                   <strong className="text-[#111111]">{azureCert.credentialId}</strong>
                 </div>
@@ -118,90 +139,97 @@ export const CertificationsSection: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {otherCerts.map((cert) => (
-              <div
-                key={cert.id}
-                className="bg-[#f5f5f7] border-2 border-[#111111] flex flex-col justify-between transition-all duration-200 hover:-translate-y-1 hover:shadow-[4px_4px_0px_#111111] relative group overflow-hidden"
-              >
-                {/* Visual Certificate Card Header */}
-                <div className="p-2.5 bg-white border-b-2 border-[#111111] flex items-center justify-center">
-                  <div className="w-full">
-                    <CertificateVisualCard cert={cert} compact={true} />
-                  </div>
-                </div>
+            {otherCerts.map((cert) => {
+              const issuerType = getIssuerType(cert);
 
-                {/* Details Section */}
-                <div className="p-4 flex flex-col justify-between flex-1">
-                  <div>
-                    {/* Issuer & Code */}
-                    <div className="flex items-center justify-between gap-1.5 mb-1.5">
-                      <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-blue-700 truncate">
-                        {cert.issuer}
-                      </span>
-                      <span className="font-mono text-[9px] font-bold px-1.5 py-0.2 bg-black/5 text-[#44444c] border border-black/10 shrink-0">
-                        {cert.badgeCode}
-                      </span>
-                    </div>
-
-                    {/* Title */}
-                    <h4 className="font-heading font-extrabold text-sm text-[#111111] tracking-tight leading-snug mb-1.5 line-clamp-2 min-h-[2.5rem]">
-                      {cert.title}
-                    </h4>
-
-                    {/* Date */}
-                    <p className="text-[10.5px] font-mono text-[#66666e] mb-2.5">
-                      {cert.date}
-                    </p>
-
-                    {/* Skills tags */}
-                    <div className="flex flex-wrap gap-1 mb-3">
-                      {cert.skills.slice(0, 3).map((skill) => (
-                        <span
-                          key={skill}
-                          className="text-[9.5px] font-medium bg-[#e8e8eb] text-[#333338] px-1.5 py-0.5 rounded-xs"
-                        >
-                          {skill}
-                        </span>
-                      ))}
-                      {cert.skills.length > 3 && (
-                        <span className="text-[9px] text-[#66666e] font-mono px-1 py-0.5">
-                          +{cert.skills.length - 3}
-                        </span>
-                      )}
+              return (
+                <div
+                  key={cert.id}
+                  className="bg-[#f5f5f7] border-2 border-[#111111] flex flex-col justify-between transition-all duration-200 hover:-translate-y-1 hover:shadow-[4px_4px_0px_#111111] relative group overflow-hidden"
+                >
+                  {/* Visual Certificate Card Header with dynamic logo */}
+                  <div className="p-2.5 bg-white border-b-2 border-[#111111] flex items-center justify-center">
+                    <div className="w-full">
+                      <CertificateVisualCard cert={cert} compact={true} />
                     </div>
                   </div>
 
-                  {/* Actions */}
-                  <div className="flex items-center justify-between pt-2.5 border-t border-black/10 mt-auto">
-                    <button
-                      onClick={() => setActiveCert(cert)}
-                      className="font-heading text-[11px] font-bold uppercase tracking-wider text-[#111111] hover:text-blue-700 inline-flex items-center gap-1 transition-colors text-left"
-                    >
-                      <span>[ Inspect ]</span>
-                    </button>
+                  {/* Details Section */}
+                  <div className="p-4 flex flex-col justify-between flex-1">
+                    <div>
+                      {/* Issuer with Dynamic Official Logo & Code */}
+                      <div className="flex items-center justify-between gap-1.5 mb-2">
+                        <div className="flex items-center gap-1.5 min-w-0">
+                          <IssuerLogo issuer={issuerType} size={15} />
+                          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-blue-700 truncate">
+                            {cert.issuer}
+                          </span>
+                        </div>
+                        <span className="font-mono text-[9px] font-bold px-1.5 py-0.2 bg-black/5 text-[#44444c] border border-black/10 shrink-0">
+                          {cert.badgeCode}
+                        </span>
+                      </div>
 
-                    <a
-                      href={cert.verificationUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="py-1 px-2.5 text-[10px] font-heading font-bold uppercase tracking-wider text-[#111111] hover:bg-[#111111] hover:text-white border border-[#111111] flex items-center gap-1 transition-colors"
-                      title="Open verification link or PDF"
-                    >
-                      <span>Verify</span>
-                      <ExternalLink className="w-2.5 h-2.5" />
-                    </a>
+                      {/* Title */}
+                      <h4 className="font-heading font-extrabold text-sm text-[#111111] tracking-tight leading-snug mb-1.5 line-clamp-2 min-h-[2.5rem]">
+                        {cert.title}
+                      </h4>
+
+                      {/* Date */}
+                      <p className="text-[10.5px] font-mono text-[#66666e] mb-2.5">
+                        {cert.date}
+                      </p>
+
+                      {/* Skills tags */}
+                      <div className="flex flex-wrap gap-1 mb-3">
+                        {cert.skills.slice(0, 3).map((skill) => (
+                          <span
+                            key={skill}
+                            className="text-[9.5px] font-medium bg-[#e8e8eb] text-[#333338] px-1.5 py-0.5 rounded-xs"
+                          >
+                            {skill}
+                          </span>
+                        ))}
+                        {cert.skills.length > 3 && (
+                          <span className="text-[9px] text-[#66666e] font-mono px-1 py-0.5">
+                            +{cert.skills.length - 3}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Actions */}
+                    <div className="flex items-center justify-between pt-2.5 border-t border-black/10 mt-auto">
+                      <button
+                        onClick={() => setActiveCert(cert)}
+                        className="font-heading text-[11px] font-bold uppercase tracking-wider text-[#111111] hover:text-blue-700 inline-flex items-center gap-1 transition-colors text-left"
+                      >
+                        <span>[ Inspect ]</span>
+                      </button>
+
+                      <a
+                        href={cert.verificationUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="py-1 px-2.5 text-[10px] font-heading font-bold uppercase tracking-wider text-[#111111] hover:bg-[#111111] hover:text-white border border-[#111111] flex items-center gap-1 transition-colors"
+                        title="Open verification link or PDF"
+                      >
+                        <span>Verify</span>
+                        <ExternalLink className="w-2.5 h-2.5" />
+                      </a>
+                    </div>
+
                   </div>
 
                 </div>
-
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
 
       </div>
 
-      {/* Complete Certificate Proof Modal */}
+      {/* Complete Certificate Proof Modal with dynamic logo */}
       {activeCert && (
         <div className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4 sm:p-6 backdrop-blur-xs overflow-y-auto animate-in fade-in duration-200">
           <div className="bg-[#f5f5f7] border-2 border-[#111111] max-w-xl w-full p-5 sm:p-6 relative shadow-2xl my-auto">
@@ -217,12 +245,12 @@ export const CertificationsSection: React.FC = () => {
 
             {/* Header */}
             <div className="flex items-center gap-2.5 mb-4 pr-8">
-              <div className="w-8 h-8 bg-[#111111] text-white flex items-center justify-center shrink-0">
-                <ShieldCheck className="w-4 h-4 text-emerald-400" />
+              <div className="w-9 h-9 bg-white border border-[#c4c4c8] flex items-center justify-center shrink-0 shadow-xs">
+                <IssuerLogo issuer={getIssuerType(activeCert)} size={22} />
               </div>
               <div>
-                <span className="text-[9.5px] font-mono uppercase tracking-widest text-emerald-700 font-bold block">
-                  Official Verified Credential
+                <span className="text-[9.5px] font-mono uppercase tracking-widest text-emerald-700 font-bold flex items-center gap-1">
+                  <ShieldCheck className="w-3.5 h-3.5" /> Official Verified Credential
                 </span>
                 <h4 className="font-heading font-extrabold text-base sm:text-lg text-[#111111] tracking-tight leading-snug">
                   {activeCert.title}
@@ -237,9 +265,12 @@ export const CertificationsSection: React.FC = () => {
 
             {/* Body Info */}
             <div className="space-y-1.5 my-4 bg-white p-3 border border-[#c4c4c8]">
-              <div className="flex justify-between text-[11px] font-mono border-b border-black/5 pb-1">
+              <div className="flex items-center justify-between text-[11px] font-mono border-b border-black/5 pb-1">
                 <span className="text-[#66666e]">Issuer:</span>
-                <span className="font-bold text-[#111111]">{activeCert.issuer}</span>
+                <span className="font-bold text-[#111111] flex items-center gap-1.5">
+                  <IssuerLogo issuer={getIssuerType(activeCert)} size={14} />
+                  {activeCert.issuer}
+                </span>
               </div>
               <div className="flex justify-between text-[11px] font-mono border-b border-black/5 pb-1">
                 <span className="text-[#66666e]">Issued / Period:</span>
