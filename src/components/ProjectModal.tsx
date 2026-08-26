@@ -125,22 +125,24 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
           <div className="pt-6 border-t-2 border-[#111111] flex flex-col sm:flex-row items-center justify-between gap-4">
             <button
               onClick={onClose}
-              className="w-full sm:w-auto px-6 py-3 font-heading text-xs font-bold uppercase tracking-wider border-2 border-[#111111] hover:bg-black/5"
+              className="w-full sm:w-auto px-6 py-3 font-heading text-xs font-bold uppercase tracking-wider border-2 border-[#111111] hover:bg-black/5 cursor-pointer"
             >
               Close Case Study
             </button>
 
-            <div className="flex items-center gap-3 w-full sm:w-auto">
-              <a
-                href={project.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex-1 sm:flex-none px-6 py-3 font-heading text-xs font-bold uppercase tracking-wider bg-[#111111] text-white hover:bg-black/80 flex items-center justify-center gap-2"
-              >
-                <Github className="w-4 h-4" />
-                <span>View Source Code</span>
-              </a>
-            </div>
+            {project.githubUrl && project.githubUrl.trim() !== '' && (
+              <div className="flex items-center gap-3 w-full sm:w-auto">
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 sm:flex-none px-6 py-3 font-heading text-xs font-bold uppercase tracking-wider bg-[#111111] text-white hover:bg-black/80 flex items-center justify-center gap-2"
+                >
+                  <Github className="w-4 h-4" />
+                  <span>View Source Code</span>
+                </a>
+              </div>
+            )}
           </div>
 
         </div>
