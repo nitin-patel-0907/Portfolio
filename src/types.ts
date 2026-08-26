@@ -15,8 +15,6 @@ export interface Project {
   techStack: string[];
   githubUrl: string;
   liveUrl?: string;
-  demoType?: 'web' | 'notebook' | 'api';
-  featured: boolean;
 }
 
 export interface SkillItem {

@@ -117,7 +117,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
               className="inline-flex items-center gap-2 text-xs font-heading font-bold uppercase tracking-wider px-3.5 py-2 border border-[#111111] text-[#111111] hover:bg-[#111111] hover:text-white transition-colors duration-200"
             >
               <FileText className="w-3.5 h-3.5" />
-              Resume
+              View Resume
             </button>
 
             {/* Pill CTA (from screenshot 1) */}

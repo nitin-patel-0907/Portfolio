@@ -174,10 +174,7 @@ export const PROJECTS_DATA: Project[] = [
       { label: 'Inference Latency', value: '18ms' }
     ],
     techStack: ['Python', 'Pandas', 'Scikit-learn', 'NumPy', 'Matplotlib', 'Seaborn'],
-    githubUrl: 'https://github.com/nitinpatel/customer-churn-ml',
-    liveUrl: '#',
-    demoType: 'notebook',
-    featured: true
+    githubUrl: 'https://github.com/nitinpatel/customer-churn-ml'
   },
   {
     id: 'housing-valuation',
@@ -202,10 +199,7 @@ export const PROJECTS_DATA: Project[] = [
       { label: 'Training Samples', value: '25,000+' }
     ],
     techStack: ['Python', 'SQL', 'NumPy', 'Pandas', 'Scikit-Learn', 'Seaborn'],
-    githubUrl: 'https://github.com/nitinpatel/real-estate-valuation-ml',
-    liveUrl: '#',
-    demoType: 'web',
-    featured: true
+    githubUrl: 'https://github.com/nitinpatel/real-estate-valuation-ml'
   },
   {
     id: 'document-intelligence',
@@ -230,10 +224,7 @@ export const PROJECTS_DATA: Project[] = [
       { label: 'Throughput', value: '200 docs/min' }
     ],
     techStack: ['Python', 'FastAPI', 'Tesseract OCR', 'JavaScript', 'HTML5/CSS3', 'Tailwind'],
-    githubUrl: 'https://github.com/nitinpatel/document-intelligence-api',
-    liveUrl: '#',
-    demoType: 'api',
-    featured: true
+    githubUrl: 'https://github.com/nitinpatel/document-intelligence-api'
   }
 ];
 

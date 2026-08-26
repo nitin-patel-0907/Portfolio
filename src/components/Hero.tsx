@@ -151,7 +151,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                 onClick={onOpenResume}
                 className="inline-flex items-center justify-center font-heading text-xs sm:text-sm font-bold uppercase tracking-widest px-8 py-3.5 rounded-full bg-transparent text-[#111111] border-2 border-[#111111] hover:bg-[#111111] hover:text-white transition-all duration-200"
               >
-                Download Resume
+                View Resume
               </button>
             </div>
 

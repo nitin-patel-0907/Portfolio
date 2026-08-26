@@ -136,24 +136,40 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
                     <ArrowUpRight className="w-4 h-4" />
                   </button>
 
-                  <div className="grid grid-cols-2 gap-2">
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="py-2 px-3 font-heading text-[11px] font-bold uppercase tracking-wider border border-[#111111] text-[#111111] hover:bg-[#111111] hover:text-white transition-colors duration-200 flex items-center justify-center gap-1.5 text-center"
-                    >
-                      <Github className="w-3.5 h-3.5" />
-                      Code
-                    </a>
-                    <button
-                      onClick={() => onSelectProject(project)}
-                      className="py-2 px-3 font-heading text-[11px] font-bold uppercase tracking-wider border border-[#111111] text-[#111111] hover:bg-[#111111] hover:text-white transition-colors duration-200 flex items-center justify-center gap-1.5 text-center"
-                    >
-                      <ExternalLink className="w-3.5 h-3.5" />
-                      Live Demo
-                    </button>
-                  </div>
+                  {project.liveUrl && project.liveUrl !== '#' && project.liveUrl.trim() !== '' ? (
+                    <div className="grid grid-cols-2 gap-2">
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="py-2 px-3 font-heading text-[11px] font-bold uppercase tracking-wider border border-[#111111] text-[#111111] hover:bg-[#111111] hover:text-white transition-colors duration-200 flex items-center justify-center gap-1.5 text-center"
+                      >
+                        <Github className="w-3.5 h-3.5" />
+                        Code
+                      </a>
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="py-2 px-3 font-heading text-[11px] font-bold uppercase tracking-wider border border-[#111111] text-[#111111] hover:bg-[#111111] hover:text-white transition-colors duration-200 flex items-center justify-center gap-1.5 text-center"
+                      >
+                        <ExternalLink className="w-3.5 h-3.5" />
+                        Live Demo
+                      </a>
+                    </div>
+                  ) : (
+                    <div>
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full py-2 px-3 font-heading text-[11px] font-bold uppercase tracking-wider border border-[#111111] text-[#111111] hover:bg-[#111111] hover:text-white transition-colors duration-200 flex items-center justify-center gap-1.5 text-center"
+                      >
+                        <Github className="w-3.5 h-3.5" />
+                        Code
+                      </a>
+                    </div>
+                  )}
                 </div>
 
               </div>
