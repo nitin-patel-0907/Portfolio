@@ -1,6 +1,7 @@
 import React from 'react';
 import { X, Printer, Download, Mail, Github, Linkedin, ExternalLink, Sparkles } from 'lucide-react';
 import { PERSONAL_INFO, PROJECTS_DATA, CERTIFICATIONS_DATA } from '../data/portfolioData';
+import { useAccessibleModal } from '../hooks/useAccessibleModal';
 
 interface ResumeModalProps {
   isOpen: boolean;
@@ -8,6 +9,8 @@ interface ResumeModalProps {
 }
 
 export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => {
+  const { modalRef } = useAccessibleModal({ isOpen, onClose });
+
   if (!isOpen) return null;
 
   const handlePrint = () => {
@@ -15,8 +18,19 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4 sm:p-6 backdrop-blur-sm overflow-y-auto animate-in fade-in duration-200">
-      <div className="bg-[#ffffff] border-2 border-[#111111] max-w-4xl w-full max-h-[92vh] overflow-y-auto relative shadow-2xl my-auto text-[#111111]">
+    <div
+      onClick={onClose}
+      className="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4 sm:p-6 backdrop-blur-sm overflow-y-auto animate-in fade-in duration-200"
+    >
+      <div
+        ref={modalRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="resume-modal-title"
+        tabIndex={-1}
+        onClick={(e) => e.stopPropagation()}
+        className="bg-[#ffffff] border-2 border-[#111111] max-w-4xl w-full max-h-[92vh] overflow-y-auto relative shadow-2xl my-auto text-[#111111] outline-none"
+      >
         
         {/* Modal Controls Bar */}
         <div className="sticky top-0 z-20 bg-[#0f0f11] text-white p-4 flex items-center justify-between border-b-2 border-[#111111] print:hidden">
@@ -29,14 +43,14 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
           <div className="flex items-center gap-3">
             <button
               onClick={handlePrint}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-heading font-bold uppercase tracking-wider bg-white text-black hover:bg-zinc-200 transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-heading font-bold uppercase tracking-wider bg-white text-black hover:bg-zinc-200 transition-colors cursor-pointer"
             >
               <Printer className="w-3.5 h-3.5" />
               <span>Print / Save PDF</span>
             </button>
             <button
               onClick={onClose}
-              className="p-1.5 text-zinc-400 hover:text-white transition-colors"
+              className="p-1.5 text-zinc-400 hover:text-white transition-colors cursor-pointer"
               aria-label="Close resume"
             >
               <X className="w-5 h-5" />
@@ -50,7 +64,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
           {/* Header */}
           <div className="border-b-2 border-[#111111] pb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <h1 className="font-heading font-black text-3xl sm:text-4xl uppercase tracking-tight text-[#111111]">
+              <h1 id="resume-modal-title" className="font-heading font-black text-3xl sm:text-4xl uppercase tracking-tight text-[#111111]">
                 {PERSONAL_INFO.name}
               </h1>
               <p className="font-heading text-sm sm:text-base font-bold uppercase tracking-widest text-[#55555c] mt-1">

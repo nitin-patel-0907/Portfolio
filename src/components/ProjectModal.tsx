@@ -1,6 +1,7 @@
 import React from 'react';
 import { Project } from '../types';
 import { X, Github, ExternalLink, CheckCircle, BarChart3, Layers, Terminal, Sparkles } from 'lucide-react';
+import { useAccessibleModal } from '../hooks/useAccessibleModal';
 
 interface ProjectModalProps {
   project: Project | null;
@@ -8,11 +9,25 @@ interface ProjectModalProps {
 }
 
 export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) => {
+  const isOpen = Boolean(project);
+  const { modalRef } = useAccessibleModal({ isOpen, onClose });
+
   if (!project) return null;
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4 sm:p-6 backdrop-blur-sm overflow-y-auto animate-in fade-in duration-200">
-      <div className="bg-[#f5f5f7] border-2 border-[#111111] max-w-3xl w-full max-h-[90vh] overflow-y-auto relative shadow-2xl my-auto">
+    <div
+      onClick={onClose}
+      className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4 sm:p-6 backdrop-blur-sm overflow-y-auto animate-in fade-in duration-200"
+    >
+      <div
+        ref={modalRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="project-modal-title"
+        tabIndex={-1}
+        onClick={(e) => e.stopPropagation()}
+        className="bg-[#f5f5f7] border-2 border-[#111111] max-w-3xl w-full max-h-[90vh] overflow-y-auto relative shadow-2xl my-auto outline-none"
+      >
         
         {/* Top Bar */}
         <div className="sticky top-0 z-20 bg-[#0f0f11] text-white p-5 flex items-center justify-between border-b-2 border-[#111111]">
@@ -27,7 +42,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
 
           <button
             onClick={onClose}
-            className="p-1.5 text-zinc-400 hover:text-white hover:bg-white/10 transition-colors"
+            className="p-1.5 text-zinc-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
             aria-label="Close case study"
           >
             <X className="w-5 h-5" />
@@ -42,7 +57,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
             <span className="text-xs font-mono font-bold uppercase tracking-widest text-blue-700 block mb-1">
               // {project.subCategory}
             </span>
-            <h3 className="font-heading font-extrabold text-2xl sm:text-3xl text-[#111111] tracking-tight">
+            <h3 id="project-modal-title" className="font-heading font-extrabold text-2xl sm:text-3xl text-[#111111] tracking-tight">
               {project.title}
             </h3>
             <p className="text-sm sm:text-base text-[#44444c] leading-relaxed mt-3">
