@@ -10,6 +10,7 @@ import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { ProjectModal } from './components/ProjectModal';
 import { ResumeModal } from './components/ResumeModal';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { Project } from './types';
 
 export default function App() {
@@ -25,25 +26,39 @@ export default function App() {
       {/* Main Content Sections */}
       <main className="flex-1">
         {/* 1. Hero Section */}
-        <Hero onOpenResume={() => setIsResumeOpen(true)} />
+        <ErrorBoundary sectionName="Hero Section">
+          <Hero onOpenResume={() => setIsResumeOpen(true)} />
+        </ErrorBoundary>
 
         {/* 2. About Me Section */}
-        <AboutSection />
+        <ErrorBoundary sectionName="About Section">
+          <AboutSection />
+        </ErrorBoundary>
 
         {/* 3. Tech Stack / Skills Section */}
-        <SkillsSection />
+        <ErrorBoundary sectionName="Skills Section">
+          <SkillsSection />
+        </ErrorBoundary>
 
         {/* 4. Featured Projects Section */}
-        <ProjectsSection onSelectProject={(project) => setSelectedProject(project)} />
+        <ErrorBoundary sectionName="Projects Section">
+          <ProjectsSection onSelectProject={(project) => setSelectedProject(project)} />
+        </ErrorBoundary>
 
         {/* 5. Certifications Section */}
-        <CertificationsSection />
+        <ErrorBoundary sectionName="Certifications Section">
+          <CertificationsSection />
+        </ErrorBoundary>
 
         {/* 6. Learning Journey Section */}
-        <LearningJourneySection />
+        <ErrorBoundary sectionName="Learning Journey Section">
+          <LearningJourneySection />
+        </ErrorBoundary>
 
         {/* 7. Contact Section */}
-        <ContactSection />
+        <ErrorBoundary sectionName="Contact Section">
+          <ContactSection />
+        </ErrorBoundary>
       </main>
 
       {/* 8. Minimalist Dark Footer */}
