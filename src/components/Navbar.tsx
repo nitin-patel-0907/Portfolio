@@ -86,8 +86,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
           </a>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-8">
-            <ul className="flex items-center gap-7">
+          <nav className="hidden lg:flex items-center gap-7 xl:gap-8">
+            <ul className="flex items-center gap-6 xl:gap-7">
               {navLinks.map((link) => {
                 const isActive = activeSection === link.id;
                 return (
@@ -95,7 +95,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
                     <a
                       href={link.href}
                       onClick={(e) => handleNavClick(e, link.href)}
-                      className={`font-heading text-sm font-semibold tracking-wider transition-colors duration-200 relative py-1 ${
+                      className={`font-heading text-xs xl:text-sm font-semibold tracking-wider transition-colors duration-200 relative py-1 cursor-pointer ${
                         isActive
                           ? 'text-[#111111] font-bold'
                           : 'text-[#44444c] hover:text-[#000000]'
@@ -111,23 +111,25 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
               })}
             </ul>
 
-            {/* Resume Button */}
-            <button
-              onClick={onOpenResume}
-              className="inline-flex items-center gap-2 text-xs font-heading font-bold uppercase tracking-wider px-3.5 py-2 border border-[#111111] text-[#111111] hover:bg-[#111111] hover:text-white transition-colors duration-200"
-            >
-              <FileText className="w-3.5 h-3.5" />
-              View Resume
-            </button>
+            <div className="flex items-center gap-3">
+              {/* Resume Button */}
+              <button
+                onClick={onOpenResume}
+                className="inline-flex items-center gap-1.5 text-xs font-heading font-bold uppercase tracking-wider px-3.5 py-2.5 border border-[#111111] text-[#111111] hover:bg-[#111111] hover:text-white transition-colors duration-200 cursor-pointer"
+              >
+                <FileText className="w-3.5 h-3.5" />
+                <span>View Resume</span>
+              </button>
 
-            {/* Pill CTA (from screenshot 1) */}
-            <a
-              href="#contact"
-              onClick={(e) => handleNavClick(e, '#contact')}
-              className="inline-flex items-center justify-center font-heading text-xs font-bold uppercase tracking-widest px-6 py-2.5 rounded-full bg-[#111111] text-white border-2 border-[#111111] hover:bg-transparent hover:text-[#111111] transition-all duration-200 shadow-sm"
-            >
-              Contact Me
-            </a>
+              {/* Pill CTA */}
+              <a
+                href="#contact"
+                onClick={(e) => handleNavClick(e, '#contact')}
+                className="inline-flex items-center justify-center font-heading text-xs font-bold uppercase tracking-widest px-5 xl:px-6 py-2.5 rounded-full bg-[#111111] text-white border-2 border-[#111111] hover:bg-transparent hover:text-[#111111] transition-all duration-200 shadow-sm cursor-pointer"
+              >
+                Contact Me
+              </a>
+            </div>
           </nav>
 
           {/* Mobile Menu Button */}
