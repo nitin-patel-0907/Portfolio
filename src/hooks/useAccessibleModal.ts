@@ -35,32 +35,37 @@ interface UseAccessibleModalOptions {
 export function useAccessibleModal({ isOpen, onClose }: UseAccessibleModalOptions) {
   const modalRef = useRef<HTMLDivElement | null>(null);
   const previousActiveElementRef = useRef<HTMLElement | null>(null);
+  const onCloseRef = useRef(onClose);
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
 
   useEffect(() => {
     if (!isOpen) return;
 
-    // 1. Store the element that had focus before opening the modal
-    previousActiveElementRef.current = (document.activeElement as HTMLElement) || null;
+    previousActiveElementRef.current =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
 
-    // 2. Lock body scroll
     lockBodyScroll();
 
-    // 3. Move focus into modal on open
     const frameId = requestAnimationFrame(() => {
       if (!modalRef.current) return;
       const focusableElements = modalRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR);
-      if (focusableElements.length > 0) {
-        focusableElements[0].focus();
+      const visibleFocusable = Array.from(focusableElements).filter(
+        (el) => el.offsetParent !== null || el.offsetWidth > 0 || el.offsetHeight > 0
+      );
+      if (visibleFocusable.length > 0) {
+        visibleFocusable[0].focus();
       } else {
         modalRef.current.focus();
       }
     });
 
-    // 4. Trap focus & handle Escape key
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         event.preventDefault();
-        onClose();
+        onCloseRef.current();
         return;
       }
 
@@ -80,14 +85,18 @@ export function useAccessibleModal({ isOpen, onClose }: UseAccessibleModalOption
         const lastElement = focusableElements[focusableElements.length - 1];
 
         if (event.shiftKey) {
-          // Shift + Tab
-          if (document.activeElement === firstElement || !modalRef.current.contains(document.activeElement)) {
+          if (
+            document.activeElement === firstElement ||
+            !modalRef.current.contains(document.activeElement)
+          ) {
             event.preventDefault();
             lastElement.focus();
           }
         } else {
-          // Tab
-          if (document.activeElement === lastElement || !modalRef.current.contains(document.activeElement)) {
+          if (
+            document.activeElement === lastElement ||
+            !modalRef.current.contains(document.activeElement)
+          ) {
             event.preventDefault();
             firstElement.focus();
           }
@@ -102,12 +111,12 @@ export function useAccessibleModal({ isOpen, onClose }: UseAccessibleModalOption
       document.removeEventListener('keydown', handleKeyDown);
       unlockBodyScroll();
 
-      // Return focus to previous active element
-      if (previousActiveElementRef.current && typeof previousActiveElementRef.current.focus === 'function') {
-        previousActiveElementRef.current.focus();
+      const prevEl = previousActiveElementRef.current;
+      if (prevEl && document.contains(prevEl) && typeof prevEl.focus === 'function') {
+        prevEl.focus();
       }
     };
-  }, [isOpen, onClose]);
+  }, [isOpen]);
 
   return {
     modalRef,

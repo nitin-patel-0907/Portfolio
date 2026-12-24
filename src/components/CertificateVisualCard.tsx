@@ -8,6 +8,8 @@ interface CertificateVisualCardProps {
 }
 
 export const CertificateVisualCard: React.FC<CertificateVisualCardProps> = ({ cert, compact = false }) => {
+  const geminiGradId = React.useId();
+
   switch (cert.badgeType) {
     case 'azure':
       return (
@@ -83,7 +85,7 @@ export const CertificateVisualCard: React.FC<CertificateVisualCardProps> = ({ ce
           <div className="flex flex-col items-center my-auto py-1">
             <svg viewBox="0 0 60 60" className={`${compact ? 'w-7 h-7' : 'w-10 h-10'} mb-1`}>
               <defs>
-                <linearGradient id="geminiGradCompact" x1="0%" y1="0%" x2="100%" y2="100%">
+                <linearGradient id={geminiGradId} x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stopColor="#4285F4" />
                   <stop offset="33%" stopColor="#9B51E0" />
                   <stop offset="66%" stopColor="#EA4335" />
@@ -92,7 +94,7 @@ export const CertificateVisualCard: React.FC<CertificateVisualCardProps> = ({ ce
               </defs>
               <path
                 d="M30 2 C30 18 34 26 50 30 C34 34 30 42 30 58 C30 42 26 34 10 30 C26 26 30 18 30 2 Z"
-                fill="url(#geminiGradCompact)"
+                fill={`url(#${geminiGradId})`}
               />
             </svg>
 

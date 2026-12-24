@@ -1,20 +1,25 @@
+export type ProjectOwnership = 'SOLO PROJECT' | 'TEAM PROJECT';
+
 export interface Project {
   id: string;
   number: string;
+  ownership: ProjectOwnership;
+  ownershipSummary: string;
   category: string;
   subCategory: string;
   title: string;
   description: string;
-  problemStatement: string;
-  solution: string;
-  architecture: string[];
-  metrics: {
-    label: string;
-    value: string;
-  }[];
+  overview: string;
+  problemStatement?: string;
+  solutionHeading: string;
+  solution?: string;
+  keyFeatures: string[];
+  architecture?: string[];
   techStack: string[];
+  roleLabel: string;
+  roleDescription: string;
   githubUrl: string;
-  liveUrl?: string;
+  liveUrl: string;
 }
 
 export interface SkillItem {

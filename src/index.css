@@ -24,6 +24,7 @@
   html {
     scroll-behavior: smooth;
     color-scheme: light;
+    overflow-x: clip;
   }
 
   body {
@@ -31,7 +32,11 @@
     color: var(--text-main);
     font-family: var(--font-body);
     line-height: 1.6;
-    overflow-x: hidden;
+    overflow-x: clip;
+  }
+
+  section[id] {
+    scroll-margin-top: 80px;
   }
 
   h1, h2, h3, h4, .font-heading {
@@ -40,7 +45,7 @@
   }
 }
 
-/* Custom Editorial Box Heading (from screenshots) */
+/* Custom Editorial Box Heading */
 .editorial-title-box {
   display: inline-block;
   border: 3.5px solid var(--border-dark);
@@ -106,7 +111,7 @@
   background: none;
   border: none;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: letter-spacing 0.2s ease, color 0.2s ease;
 }
 
 .editorial-action .pipe {
@@ -117,6 +122,11 @@
 .editorial-action:hover {
   letter-spacing: 0.28em;
   color: #000000;
+}
+
+.editorial-action:focus-visible {
+  outline: 2px solid var(--border-dark);
+  outline-offset: 4px;
 }
 
 /* Diagonal Split Polygon for Hero Right Section */
@@ -130,7 +140,7 @@
   }
 }
 
-/* Bracketed Input Fields (from Screenshot 4) */
+/* Bracketed Input Fields */
 .editorial-input,
 .editorial-textarea {
   width: 100%;
@@ -146,7 +156,7 @@
   text-transform: none;
   color: var(--text-main);
   outline: none;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, padding-left 0.2s ease, border-color 0.2s ease;
 }
 
 .editorial-input::placeholder,
@@ -154,17 +164,23 @@
   font-family: var(--font-display);
   font-size: 0.92rem;
   font-weight: 600;
-  color: #66666e;
+  color: #55555c;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
 .editorial-input:focus,
 .editorial-textarea:focus {
-  border-left-color: #000;
-  border-bottom-color: #000;
+  border-left-color: #000000;
+  border-bottom-color: #000000;
   background-color: rgba(255, 255, 255, 0.55);
   padding-left: 22px;
+}
+
+.editorial-input:focus-visible,
+.editorial-textarea:focus-visible {
+  outline: 2px solid var(--border-dark);
+  outline-offset: 2px;
 }
 
 /* Custom Scrollbar */
@@ -177,4 +193,83 @@
 ::-webkit-scrollbar-thumb {
   background: #111111;
   border-radius: 0px;
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Print Styles — Dedicated A4 Resume Output */
+@page {
+  size: A4;
+  margin: 12mm 14mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    overflow: visible !important;
+    height: auto !important;
+    min-height: 0 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  #root {
+    min-height: 0 !important;
+    height: auto !important;
+    background: #ffffff !important;
+  }
+
+  .resume-print-backdrop {
+    position: static !important;
+    display: block !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    height: auto !important;
+    min-height: 0 !important;
+  }
+
+  .resume-print-dialog {
+    position: static !important;
+    max-width: none !important;
+    width: 100% !important;
+    max-height: none !important;
+    overflow: visible !important;
+    border: none !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+  }
+
+  .resume-print-content {
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  a {
+    color: #111111 !important;
+    text-decoration: underline !important;
+  }
 }

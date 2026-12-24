@@ -24,10 +24,10 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
   return (
     <div className={`text-center max-w-3xl mx-auto mb-10 ${className}`}>
       {/* Boxed Title */}
-      <div className={`inline-block border-[3.5px] px-8 py-3 sm:px-12 sm:py-3.5 transition-transform duration-300 hover:scale-[1.02] ${
+      <div className={`inline-block max-w-full border-[3.5px] px-5 py-2.5 sm:px-12 sm:py-3.5 transition-transform duration-300 hover:scale-[1.01] ${
         lightMode ? 'border-white text-white' : 'border-[#111111] text-[#111111]'
       }`}>
-        <h2 className="font-heading font-extrabold text-xl sm:text-2xl tracking-[0.26em] uppercase">
+        <h2 className="font-heading font-extrabold text-lg sm:text-2xl tracking-[0.18em] sm:tracking-[0.26em] uppercase break-words">
           {title}
         </h2>
       </div>

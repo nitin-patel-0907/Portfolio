@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# Sitemap URL - Replace with your actual production domain when deployed
-Sitemap: https://nitinpatel.dev/sitemap.xml
+Sitemap: https://portfolio-ni-tin.vercel.app/sitemap.xml

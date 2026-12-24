@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 
-export type IssuerType = 'microsoft' | 'google' | 'tcs' | 'hackerrank' | 'forage' | 'aws' | 'azure';
+export type IssuerType = 'microsoft' | 'google' | 'tcs' | 'tata' | 'hackerrank' | 'forage' | 'aws' | 'azure';
 
 interface IssuerLogoProps {
   issuer: IssuerType | string;
@@ -16,6 +16,10 @@ export const IssuerLogo: React.FC<IssuerLogoProps> = ({
   showText = false
 }) => {
   const [imgError, setImgError] = useState(false);
+
+  useEffect(() => {
+    setImgError(false);
+  }, [issuer]);
 
   const normalized = issuer.toLowerCase();
 

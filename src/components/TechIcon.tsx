@@ -125,6 +125,18 @@ export const TechIcon: React.FC<TechIconProps> = ({ type, className = 'w-10 h-10
         </svg>
       );
 
+    case 'react':
+      return (
+        <svg viewBox="0 0 128 128" width={size} height={size} className={className}>
+          <g fill="#087EA4">
+            <circle cx="64" cy="64" r="10.5" />
+            <ellipse cx="64" cy="64" rx="52" ry="20" fill="none" stroke="#087EA4" strokeWidth="6" />
+            <ellipse cx="64" cy="64" rx="52" ry="20" fill="none" stroke="#087EA4" strokeWidth="6" transform="rotate(60 64 64)" />
+            <ellipse cx="64" cy="64" rx="52" ry="20" fill="none" stroke="#087EA4" strokeWidth="6" transform="rotate(120 64 64)" />
+          </g>
+        </svg>
+      );
+
     default:
       return (
         <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="2" className={className}>
