@@ -1,56 +1,67 @@
-# Nitin Patel — Portfolio
+# Nitin Patel | AI/ML Engineer
 
-Personal portfolio for Nitin Patel (AI/ML Engineer).
+Source code for my portfolio: machine learning skills, applied AI projects and credentials.
 
-## Stack
+**Live:** https://portfolio-ni-tin.vercel.app/
 
-- React 19
-- TypeScript 5.8 (`strict: true`)
-- Vite 6
-- Tailwind CSS 4
-- Lucide React
-- Vercel serverless function (`api/contact.ts`) for contact email delivery via Resend
+## Focus
 
-## Local Development
+- **Machine learning:** supervised learning, preprocessing and evaluation with scikit-learn
+- **Data:** SQL, Pandas, NumPy and exploratory analysis
+- **Applied AI:** Gemini API integration behind an Express backend
+- **Learning now:** PyTorch, deep learning, FastAPI and MLOps basics
 
-Requires Node.js 22 and npm.
+## Projects
 
-```bash
-npm install
-npm run dev
+| Project | What it does | AI/ML part | Type |
+| --- | --- | --- | --- |
+| [Campus Incident Response](https://github.com/nitin-patel-0907/campus-incident-response) | Incident reporting and tracking for colleges, in English and Hindi | Gemini API triage of complaints | Solo |
+| [Cybertrace](https://github.com/Yash-pandey1208/Cybertrace) | Dashboard for network-threat results and feature importance | SHAP-style views; results are simulated in the browser | Team |
+
+## About this site
+
+Built with React 19, TypeScript, Vite 6 and Tailwind CSS 4. A serverless function (`api/contact.ts`) sends contact messages through Resend.
+
+```
+api/             Contact endpoint, validation and tests
+src/data/        All portfolio text (edit content here)
+src/components/  Page sections and modals
+src/hooks/       Modal accessibility and hero animation
+public/          Favicon, social preview image, sitemap
 ```
 
-The dev server starts on `http://localhost:3000`.
+## Run locally
 
-## Scripts
+Requires Node.js 22.
 
-- `npm run dev` — start Vite dev server
-- `npm run build` — create production bundle in `dist/`
-- `npm run preview` — serve `dist/` locally
-- `npm run typecheck` — run `tsc --noEmit`
-- `npm run lint` — run `tsc --noEmit` and ESLint
-- `npm run format` — format files with Prettier
-- `npm run format:check` — verify Prettier formatting
-- `npm test` — run unit tests for contact validation helpers
+```bash
+npm ci
+npm run dev        # http://localhost:3000
+```
 
-## Deployment (Vercel)
+`npm run dev` serves the frontend only. Use `vercel dev` to run `/api/contact` locally.
 
-1. Push the repository to GitHub and import it into Vercel.
-2. Vercel detects Vite automatically (`npm run build`, output `dist/`).
-3. `vercel.json` excludes `/api/*` from the SPA rewrite rule.
-4. Set the environment variables below in Vercel Project Settings to enable `/api/contact`.
+| Command | Purpose |
+| --- | --- |
+| `npm run build` | Production build in `dist/` |
+| `npm run preview` | Serve the build locally |
+| `npm run lint` | Type check and ESLint |
+| `npm run format:check` | Prettier check |
+| `npx tsx --test api/*.test.ts` | Contact endpoint tests |
 
-## Environment Variables
+## Deploy
 
-Copy `.env.example` to `.env.local` for local testing. Never commit real keys.
+Import the repository into Vercel. Set these variables to send mail through Resend:
 
-| Variable                | Scope  | Purpose                                                                                                                     |
-| ----------------------- | ------ | --------------------------------------------------------------------------------------------------------------------------- |
-| `RESEND_API_KEY`        | Server | API key for sending contact emails via Resend                                                                               |
-| `CONTACT_TO_EMAIL`      | Server | Recipient address for submitted messages                                                                                    |
-| `CONTACT_FROM_EMAIL`    | Server | Verified sender address used by Resend                                                                                      |
-| `VITE_CONTACT_ENDPOINT` | Client | Set to `/api/contact` once Resend is configured; otherwise the form falls back to FormSubmit with a `_honey` honeypot field |
+| Variable | Purpose |
+| --- | --- |
+| `RESEND_API_KEY` | Resend API key (server only) |
+| `CONTACT_TO_EMAIL` | Where messages arrive |
+| `CONTACT_FROM_EMAIL` | Verified sender address |
+| `VITE_CONTACT_ENDPOINT` | Set to `/api/contact` |
 
-## Screenshot
+If `VITE_CONTACT_ENDPOINT` is empty, the form uses FormSubmit instead. Redeploy after changing it.
 
-Social preview image (1200×630 PNG) is stored at `public/og-image.png`. Live site: `https://portfolio-ni-tin.vercel.app/`.
+## Contact
+
+[Email](mailto:nitinpatel7337@gmail.com) · [LinkedIn](https://www.linkedin.com/in/nitin-patel-0b484738a) · [GitHub](https://github.com/nitin-patel-0907)
