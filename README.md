@@ -2,7 +2,7 @@
 
 Source code for my portfolio: machine learning skills, applied AI projects and credentials.
 
-**Live:** https://portfolio-ni-tin.vercel.app/
+**Live:** [https://portfolio-ni-tin.vercel.app/](https://nitin-patel-7337.ai.studio/)
 
 ## Focus
 
