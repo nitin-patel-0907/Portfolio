@@ -1,6 +1,7 @@
 import React from 'react';
-import { ChevronUp, Github, Linkedin, Mail } from 'lucide-react';
+import { ChevronUp, Github, Linkedin } from 'lucide-react';
 import { PERSONAL_INFO, UI_COPY } from '../data/profile';
+import { LeetCodeIcon } from './LeetCodeIcon';
 
 export const Footer: React.FC = () => {
   const scrollToTop = () => {
@@ -48,12 +49,14 @@ export const Footer: React.FC = () => {
           </a>
 
           <a
-            href={`mailto:${PERSONAL_INFO.email}`}
+            href={PERSONAL_INFO.leetcode}
+            target="_blank"
+            rel="noopener noreferrer"
             className="w-11 h-11 rounded-md bg-[#222227] hover:bg-white hover:text-black text-white border border-zinc-700 flex items-center justify-center transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-            aria-label={UI_COPY.footer.emailLabel}
-            title={UI_COPY.footer.emailLabel}
+            aria-label={UI_COPY.footer.leetcodeLabel}
+            title={UI_COPY.footer.leetcodeLabel}
           >
-            <Mail className="w-4 h-4" aria-hidden="true" />
+            <LeetCodeIcon className="w-4 h-4" />
           </a>
         </div>
 

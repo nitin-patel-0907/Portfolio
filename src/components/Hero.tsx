@@ -2,6 +2,7 @@ import React, { useRef } from 'react';
 import { Github, Linkedin, Terminal } from 'lucide-react';
 import { PERSONAL_INFO, UI_COPY } from '../data/profile';
 import { useParticleCanvas } from '../hooks/useParticleCanvas';
+import { LeetCodeIcon } from './LeetCodeIcon';
 
 interface HeroProps {
   onOpenResume: () => void;
@@ -65,14 +66,14 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
             {/* Social Links & Availability */}
             <div className="flex flex-wrap items-center gap-3">
               <a
-                href={`mailto:${PERSONAL_INFO.email}`}
+                href={PERSONAL_INFO.leetcode}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="w-11 h-11 rounded-md bg-[#cfcfcf] hover:bg-[#111111] hover:text-white text-[#111111] border border-black/10 flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
-                aria-label={UI_COPY.hero.emailLabel}
-                title={UI_COPY.hero.emailLabel}
+                aria-label={UI_COPY.hero.leetcodeLabel}
+                title="LeetCode"
               >
-                <span className="font-heading font-black text-base sm:text-lg" aria-hidden="true">
-                  @
-                </span>
+                <LeetCodeIcon className="w-5 h-5" />
               </a>
 
               <a
