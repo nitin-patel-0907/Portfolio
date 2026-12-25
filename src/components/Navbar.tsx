@@ -182,8 +182,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
             className="flex items-center gap-2.5 sm:gap-3 group shrink-0 min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] focus-visible:ring-offset-2 focus-visible:ring-offset-[#dcdcdc]"
             aria-label={`${PERSONAL_INFO.name} Home`}
           >
-            <div className="w-10 h-10 border-[2.5px] border-[#111111] flex items-center justify-center font-heading font-black text-base tracking-tighter bg-white/20 group-hover:bg-[#111111] group-hover:text-white transition-colors duration-200">
-              {PERSONAL_INFO.initials}
+            <div className="w-10 h-10 border-[2.5px] border-[#111111] overflow-hidden bg-[#081b25] shrink-0 transition-transform duration-200 group-hover:scale-[1.03]">
+              <img
+                src="/assets/aistudio/logo_428276b3.jpeg"
+                alt=""
+                className="w-full h-full object-cover"
+              />
             </div>
             <div className="flex flex-col">
               <span className="font-heading font-extrabold text-sm sm:text-base tracking-tight text-[#111111] uppercase leading-tight">

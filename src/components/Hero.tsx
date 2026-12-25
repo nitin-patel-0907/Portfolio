@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { Github, Linkedin, Cpu, Terminal } from 'lucide-react';
+import { Github, Linkedin, Terminal } from 'lucide-react';
 import { PERSONAL_INFO, UI_COPY } from '../data/profile';
 import { useParticleCanvas } from '../hooks/useParticleCanvas';
 
@@ -130,8 +130,12 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
             </div>
 
             <div className="w-full py-4 px-3 rounded-lg bg-zinc-900/80 border border-white/10 flex flex-col items-center justify-center text-center relative overflow-hidden mb-4">
-              <div className="w-12 h-12 rounded-full border border-zinc-600 bg-zinc-800/80 flex items-center justify-center mb-2.5">
-                <Cpu className="w-6 h-6 text-zinc-200" aria-hidden="true" />
+              <div className="w-12 h-12 rounded-full border border-white/25 bg-[#081b25] overflow-hidden flex items-center justify-center mb-2.5 shadow-sm">
+                <img
+                  src="/assets/aistudio/logo_428276b3.jpeg"
+                  alt={`${PERSONAL_INFO.name} logo`}
+                  className="w-full h-full object-cover"
+                />
               </div>
               <div className="font-heading font-extrabold text-sm sm:text-base tracking-tight text-white uppercase">
                 {PERSONAL_INFO.name}
