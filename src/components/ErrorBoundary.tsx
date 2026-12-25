@@ -62,7 +62,8 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
             </div>
 
             <p className="font-sans text-sm text-[#55555c] mb-6 max-w-xl">
-              An unexpected error occurred while rendering this section. You can try refreshing the section or reloading the entire page.
+              An unexpected error occurred while rendering this section. You can try refreshing the
+              section or reloading the entire page.
             </p>
 
             <div className="flex flex-wrap items-center gap-3">
@@ -91,4 +92,3 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
     return this.props.children;
   }
 }
-

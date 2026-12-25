@@ -4,20 +4,20 @@ export interface Project {
   id: string;
   number: string;
   ownership: ProjectOwnership;
-  ownershipSummary: string;
   category: string;
   subCategory: string;
   title: string;
-  description: string;
-  overview: string;
-  problemStatement?: string;
+  cardDescription: string;
+  problemStatement: string;
   solutionHeading: string;
-  solution?: string;
+  solution: string;
   keyFeatures: string[];
   architecture?: string[];
   techStack: string[];
   roleLabel: string;
-  roleDescription: string;
+  roleDescription?: string;
+  note?: string;
+  resumeBullets: string[];
   githubUrl: string;
   liveUrl: string;
 }
@@ -31,26 +31,32 @@ export interface SkillItem {
   color?: string;
 }
 
+export type CertificateType =
+  'Certification' | 'Skill test' | 'Job simulation' | 'Course completion';
+
 export interface Certificate {
   id: string;
   title: string;
+  type: CertificateType;
   issuer: string;
   date: string;
+  shortDate?: string;
+  validThrough?: string;
   skills: string[];
   credentialId: string;
+  displayId: string;
   verificationUrl: string;
+  isDirectlyVerifiable: boolean;
+  verifyLabel: string;
   badgeCode: string;
   badgeType: 'azure' | 'gemini' | 'tata-forage' | 'aws-forage' | 'hackerrank' | 'tcsion';
-  completionDetails?: {
-    startDate?: string;
-    endDate?: string;
-    validThrough?: string;
-    signatory?: string;
-    signatoryRole?: string;
-    userVerificationCode?: string;
-  };
-  practicalTasks?: string[];
-  description?: string;
+  cardHeading: string;
+  cardSubheading: string;
+  cardFooterNote: string;
+  cardStatusText?: string;
+  cardTasksSummary?: string;
+  practicalTasks: string[];
+  description: string;
 }
 
 export interface Milestone {
@@ -65,6 +71,7 @@ export interface Milestone {
 export interface ContactFormData {
   name: string;
   email: string;
-  phone?: string;
+  phone: string;
   message: string;
+  website: string;
 }

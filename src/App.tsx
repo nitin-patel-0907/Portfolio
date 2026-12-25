@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { lazy, Suspense, useCallback, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { AboutSection } from './components/AboutSection';
@@ -8,75 +8,80 @@ import { CertificationsSection } from './components/CertificationsSection';
 import { LearningJourneySection } from './components/LearningJourneySection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
-import { ProjectModal } from './components/ProjectModal';
-import { ResumeModal } from './components/ResumeModal';
 import { ErrorBoundary } from './components/ErrorBoundary';
-import { Project } from './types';
+import type { Certificate, Project } from './types';
+
+const ProjectModal = lazy(() => import('./components/ProjectModal'));
+const ResumeModal = lazy(() => import('./components/ResumeModal'));
+const CertificateModal = lazy(() => import('./components/CertificateModal'));
 
 export default function App() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [selectedCertificate, setSelectedCertificate] = useState<Certificate | null>(null);
   const [isResumeOpen, setIsResumeOpen] = useState(false);
+
+  const openResume = useCallback(() => setIsResumeOpen(true), []);
+  const closeResume = useCallback(() => setIsResumeOpen(false), []);
+  const closeProject = useCallback(() => setSelectedProject(null), []);
+  const closeCertificate = useCallback(() => setSelectedCertificate(null), []);
 
   return (
     <div className="min-h-screen bg-[#dcdcdc] text-[#111111] flex flex-col font-sans selection:bg-[#111111] selection:text-white print:min-h-0 print:bg-white">
       {/* Portfolio Shell (hidden when printing the open Resume modal) */}
       <div className={isResumeOpen ? 'print:hidden flex flex-col flex-1' : 'flex flex-col flex-1'}>
-        {/* Top Sticky Navigation Bar */}
-        <Navbar onOpenResume={() => setIsResumeOpen(true)} />
+        <Navbar onOpenResume={openResume} />
 
-        {/* Main Content Sections */}
         <main className="flex-1">
-          {/* 1. Hero Section */}
           <ErrorBoundary sectionName="Hero Section">
-            <Hero onOpenResume={() => setIsResumeOpen(true)} />
+            <Hero onOpenResume={openResume} />
           </ErrorBoundary>
 
-          {/* 2. About Me Section */}
           <ErrorBoundary sectionName="About Section">
             <AboutSection />
           </ErrorBoundary>
 
-          {/* 3. Tech Stack / Skills Section */}
           <ErrorBoundary sectionName="Skills Section">
             <SkillsSection />
           </ErrorBoundary>
 
-          {/* 4. Featured Projects Section */}
           <ErrorBoundary sectionName="Projects Section">
-            <ProjectsSection onSelectProject={(project) => setSelectedProject(project)} />
+            <ProjectsSection onSelectProject={setSelectedProject} />
           </ErrorBoundary>
 
-          {/* 5. Certifications Section */}
           <ErrorBoundary sectionName="Certifications Section">
-            <CertificationsSection />
+            <CertificationsSection onSelectCertificate={setSelectedCertificate} />
           </ErrorBoundary>
 
-          {/* 6. Learning Journey Section */}
           <ErrorBoundary sectionName="Learning Journey Section">
             <LearningJourneySection />
           </ErrorBoundary>
 
-          {/* 7. Contact Section */}
           <ErrorBoundary sectionName="Contact Section">
             <ContactSection />
           </ErrorBoundary>
         </main>
 
-        {/* 8. Minimalist Dark Footer */}
         <Footer />
       </div>
 
-      {/* Project Details Modal */}
-      <ProjectModal
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
-      />
+      {/* Lazy-loaded Modals */}
+      {selectedProject && (
+        <Suspense fallback={null}>
+          <ProjectModal project={selectedProject} onClose={closeProject} />
+        </Suspense>
+      )}
 
-      {/* Complete Resume Modal */}
-      <ResumeModal
-        isOpen={isResumeOpen}
-        onClose={() => setIsResumeOpen(false)}
-      />
+      {selectedCertificate && (
+        <Suspense fallback={null}>
+          <CertificateModal certificate={selectedCertificate} onClose={closeCertificate} />
+        </Suspense>
+      )}
+
+      {isResumeOpen && (
+        <Suspense fallback={null}>
+          <ResumeModal isOpen={isResumeOpen} onClose={closeResume} />
+        </Suspense>
+      )}
     </div>
   );
 }

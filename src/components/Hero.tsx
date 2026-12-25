@@ -1,6 +1,7 @@
-import React, { useRef, useEffect } from 'react';
+import React, { useRef } from 'react';
 import { Github, Linkedin, Cpu, Terminal } from 'lucide-react';
-import { PERSONAL_INFO } from '../data/portfolioData';
+import { PERSONAL_INFO, UI_COPY } from '../data/profile';
+import { useParticleCanvas } from '../hooks/useParticleCanvas';
 
 interface HeroProps {
   onOpenResume: () => void;
@@ -8,187 +9,7 @@ interface HeroProps {
 
 export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const container = canvas.parentElement;
-    if (!container) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let prefersReducedMotion = motionQuery.matches;
-
-    let animationFrameId: number | null = null;
-    let isVisible = true;
-    let isTabVisible = !document.hidden;
-
-    let width = (canvas.width = container.clientWidth || 500);
-    let height = (canvas.height = container.clientHeight || 600);
-
-    const particleCount = 28;
-    const particles = Array.from({ length: particleCount }, () => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.45,
-      vy: (Math.random() - 0.5) * 0.45,
-      radius: Math.random() * 1.8 + 1.2,
-      pulse: Math.random() * Math.PI,
-    }));
-
-    let mouseX = -1000;
-    let mouseY = -1000;
-
-    const drawFrame = (animate: boolean) => {
-      ctx.clearRect(0, 0, width, height);
-
-      // Draw connections
-      for (let i = 0; i < particles.length; i++) {
-        for (let j = i + 1; j < particles.length; j++) {
-          const dx = particles[i].x - particles[j].x;
-          const dy = particles[i].y - particles[j].y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-
-          if (dist < 115) {
-            const alpha = (1 - dist / 115) * 0.2;
-            ctx.beginPath();
-            ctx.moveTo(particles[i].x, particles[i].y);
-            ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = `rgba(255, 255, 255, ${alpha})`;
-            ctx.lineWidth = 0.85;
-            ctx.stroke();
-          }
-        }
-      }
-
-      // Draw particles
-      for (const p of particles) {
-        if (animate) {
-          p.x += p.vx;
-          p.y += p.vy;
-          p.pulse += 0.02;
-
-          if (p.x <= 0 || p.x >= width) {
-            p.vx *= -1;
-            p.x = Math.min(Math.max(p.x, 0), width);
-          }
-          if (p.y <= 0 || p.y >= height) {
-            p.vy *= -1;
-            p.y = Math.min(Math.max(p.y, 0), height);
-          }
-
-          // Safe mouse repulsion (guards against division by zero)
-          const mdx = p.x - mouseX;
-          const mdy = p.y - mouseY;
-          const mdist = Math.sqrt(mdx * mdx + mdy * mdy);
-          if (mdist > 0.001 && mdist < 85) {
-            const force = (1 - mdist / 85) * 1.1;
-            p.x = Math.min(Math.max(p.x + (mdx / mdist) * force, 0), width);
-            p.y = Math.min(Math.max(p.y + (mdy / mdist) * force, 0), height);
-          }
-        }
-
-        const size = p.radius + (animate ? Math.sin(p.pulse) * 0.45 : 0);
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, Math.max(1, size), 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
-        ctx.fill();
-      }
-    };
-
-    const stopLoop = () => {
-      if (animationFrameId !== null) {
-        cancelAnimationFrame(animationFrameId);
-        animationFrameId = null;
-      }
-    };
-
-    const renderLoop = () => {
-      if (prefersReducedMotion || !isVisible || !isTabVisible) {
-        animationFrameId = null;
-        return;
-      }
-      drawFrame(true);
-      animationFrameId = requestAnimationFrame(renderLoop);
-    };
-
-    const syncPlayback = () => {
-      if (prefersReducedMotion) {
-        stopLoop();
-        drawFrame(false);
-        return;
-      }
-      if (isVisible && isTabVisible && animationFrameId === null) {
-        animationFrameId = requestAnimationFrame(renderLoop);
-      } else if ((!isVisible || !isTabVisible) && animationFrameId !== null) {
-        stopLoop();
-      }
-    };
-
-    const handleResize = () => {
-      width = canvas.width = container.clientWidth || 500;
-      height = canvas.height = container.clientHeight || 600;
-      for (const p of particles) {
-        p.x = Math.min(Math.max(p.x, 0), width);
-        p.y = Math.min(Math.max(p.y, 0), height);
-      }
-      if (prefersReducedMotion) {
-        drawFrame(false);
-      }
-    };
-
-    const handleMouseMove = (e: MouseEvent) => {
-      const rect = canvas.getBoundingClientRect();
-      mouseX = e.clientX - rect.left;
-      mouseY = e.clientY - rect.top;
-    };
-
-    const handleMouseLeave = () => {
-      mouseX = -1000;
-      mouseY = -1000;
-    };
-
-    const handleVisibilityChange = () => {
-      isTabVisible = !document.hidden;
-      syncPlayback();
-    };
-
-    const handleMotionChange = (e: MediaQueryListEvent) => {
-      prefersReducedMotion = e.matches;
-      syncPlayback();
-    };
-
-    const observer =
-      typeof IntersectionObserver !== 'undefined'
-        ? new IntersectionObserver(
-            (entries) => {
-              isVisible = Boolean(entries[0]?.isIntersecting);
-              syncPlayback();
-            },
-            { threshold: 0.05 }
-          )
-        : null;
-
-    observer?.observe(container);
-    window.addEventListener('resize', handleResize);
-    container.addEventListener('mousemove', handleMouseMove);
-    container.addEventListener('mouseleave', handleMouseLeave);
-    document.addEventListener('visibilitychange', handleVisibilityChange);
-    motionQuery.addEventListener('change', handleMotionChange);
-
-    syncPlayback();
-
-    return () => {
-      stopLoop();
-      observer?.disconnect();
-      window.removeEventListener('resize', handleResize);
-      container.removeEventListener('mousemove', handleMouseMove);
-      container.removeEventListener('mouseleave', handleMouseLeave);
-      document.removeEventListener('visibilitychange', handleVisibilityChange);
-      motionQuery.removeEventListener('change', handleMotionChange);
-    };
-  }, []);
+  useParticleCanvas(canvasRef);
 
   const handleScrollTo = (e: React.MouseEvent<HTMLAnchorElement>, sectionId: string) => {
     e.preventDefault();
@@ -196,6 +17,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
     if (target) {
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+      window.history.replaceState(null, '', `#${sectionId}`);
     }
   };
 
@@ -207,18 +29,18 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
         <div className="lg:col-span-7 flex flex-col justify-center px-6 sm:px-12 lg:pl-16 lg:pr-10 xl:pl-20 xl:pr-14 py-14 sm:py-20 lg:py-24 z-10">
           <div className="max-w-xl">
             <div className="font-heading font-semibold text-xs sm:text-sm tracking-[0.2em] uppercase text-[#333338] mb-3">
-              Hi, I am
+              {UI_COPY.hero.greeting}
             </div>
 
             <h1 className="font-heading font-extrabold text-4xl sm:text-6xl lg:text-7xl tracking-tight text-[#111111] leading-[1.04] mb-3.5">
               {PERSONAL_INFO.name}
             </h1>
 
-            <div className="font-sans text-base sm:text-xl font-medium text-[#44444c] mb-5 tracking-wide">
+            <div className="font-sans text-base sm:text-xl font-medium text-[#3f3f46] mb-5 tracking-wide">
               {PERSONAL_INFO.role}
             </div>
 
-            <p className="text-[#333338] text-base sm:text-lg leading-relaxed mb-8 max-w-lg font-normal">
+            <p className="text-[#27272a] text-base sm:text-lg leading-relaxed mb-8 max-w-lg font-normal">
               {PERSONAL_INFO.tagline}
             </p>
 
@@ -227,16 +49,16 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
               <a
                 href="#projects"
                 onClick={(e) => handleScrollTo(e, 'projects')}
-                className="inline-flex items-center justify-center font-heading text-xs sm:text-sm font-bold uppercase tracking-widest px-7 sm:px-8 py-3.5 rounded-full bg-[#111111] text-white border-2 border-[#111111] hover:bg-transparent hover:text-[#111111] transition-all duration-200 shadow-sm cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] focus-visible:ring-offset-2 focus-visible:ring-offset-[#dcdcdc]"
+                className="inline-flex items-center justify-center min-h-[44px] font-heading text-xs sm:text-sm font-bold uppercase tracking-widest px-7 sm:px-8 py-3.5 rounded-full bg-[#111111] text-white border-2 border-[#111111] hover:bg-transparent hover:text-[#111111] transition-all duration-200 shadow-sm cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] focus-visible:ring-offset-2 focus-visible:ring-offset-[#dcdcdc]"
               >
-                View Projects
+                {UI_COPY.hero.viewProjects}
               </a>
               <button
                 type="button"
                 onClick={onOpenResume}
-                className="inline-flex items-center justify-center font-heading text-xs sm:text-sm font-bold uppercase tracking-widest px-7 sm:px-8 py-3.5 rounded-full bg-transparent text-[#111111] border-2 border-[#111111] hover:bg-[#111111] hover:text-white transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] focus-visible:ring-offset-2 focus-visible:ring-offset-[#dcdcdc]"
+                className="inline-flex items-center justify-center min-h-[44px] font-heading text-xs sm:text-sm font-bold uppercase tracking-widest px-7 sm:px-8 py-3.5 rounded-full bg-transparent text-[#111111] border-2 border-[#111111] hover:bg-[#111111] hover:text-white transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] focus-visible:ring-offset-2 focus-visible:ring-offset-[#dcdcdc]"
               >
-                View Resume
+                {UI_COPY.hero.viewResume}
               </button>
             </div>
 
@@ -245,10 +67,12 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
               <a
                 href={`mailto:${PERSONAL_INFO.email}`}
                 className="w-11 h-11 rounded-md bg-[#cfcfcf] hover:bg-[#111111] hover:text-white text-[#111111] border border-black/10 flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
-                aria-label="Send Email"
-                title="Email Nitin"
+                aria-label={UI_COPY.hero.emailLabel}
+                title={UI_COPY.hero.emailLabel}
               >
-                <span className="font-heading font-black text-base sm:text-lg" aria-hidden="true">@</span>
+                <span className="font-heading font-black text-base sm:text-lg" aria-hidden="true">
+                  @
+                </span>
               </a>
 
               <a
@@ -256,7 +80,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-11 h-11 rounded-md bg-[#cfcfcf] hover:bg-[#111111] hover:text-white text-[#111111] border border-black/10 flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
-                aria-label="GitHub Profile"
+                aria-label={UI_COPY.hero.githubLabel}
                 title="GitHub"
               >
                 <Github className="w-5 h-5" aria-hidden="true" />
@@ -267,13 +91,13 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-11 h-11 rounded-md bg-[#cfcfcf] hover:bg-[#111111] hover:text-white text-[#111111] border border-black/10 flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
-                aria-label="LinkedIn Profile"
+                aria-label={UI_COPY.hero.linkedinLabel}
                 title="LinkedIn"
               >
                 <Linkedin className="w-5 h-5" aria-hidden="true" />
               </a>
 
-              <span className="text-xs font-mono text-[#55555e] ml-1 hidden sm:inline">
+              <span className="text-xs font-mono text-[#3f3f46] ml-1 hidden sm:inline">
                 // {PERSONAL_INFO.status}
               </span>
             </div>
@@ -284,6 +108,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
         <div className="lg:col-span-5 relative bg-[#0f0f11] text-white flex items-center justify-center p-8 sm:p-12 lg:p-10 xl:p-14 hero-diagonal-clip overflow-hidden min-h-[380px] lg:min-h-full">
           <canvas
             ref={canvasRef}
+            data-testid="hero-particle-canvas"
             aria-hidden="true"
             className="absolute inset-0 w-full h-full pointer-events-none opacity-75"
           />
@@ -295,12 +120,12 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
             <div className="flex items-center justify-between border-b border-white/10 pb-3.5 mb-4">
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-emerald-400" aria-hidden="true" />
-                <span className="font-mono text-[11px] font-bold tracking-widest text-emerald-400 uppercase">
-                  PORTFOLIO
+                <span className="font-mono text-xs font-bold tracking-widest text-emerald-400 uppercase">
+                  {PERSONAL_INFO.cardBadge}
                 </span>
               </div>
-              <span className="text-[10px] font-mono text-zinc-400 uppercase tracking-wider">
-                AI / ML &amp; WEB
+              <span className="text-xs font-mono text-zinc-300 uppercase tracking-wider">
+                {PERSONAL_INFO.cardScope}
               </span>
             </div>
 
@@ -311,34 +136,34 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
               <div className="font-heading font-extrabold text-sm sm:text-base tracking-tight text-white uppercase">
                 {PERSONAL_INFO.name}
               </div>
-              <div className="text-[11px] text-zinc-400 font-mono mt-0.5">
-                Artificial Intelligence &amp; ML
+              <div className="text-xs text-zinc-300 font-mono mt-0.5">
+                {PERSONAL_INFO.cardSubtitle}
               </div>
             </div>
 
             <div className="grid grid-cols-2 gap-2.5 mb-4">
               <div className="bg-white/5 border border-white/10 rounded-md p-2.5 text-center">
-                <span className="block text-[9px] font-mono text-zinc-400 uppercase tracking-wider">
-                  Core Stack
+                <span className="block text-xs font-mono text-zinc-300 uppercase tracking-wider">
+                  {PERSONAL_INFO.cardStackLabel}
                 </span>
                 <span className="font-heading font-bold text-xs sm:text-sm text-white mt-0.5 block truncate">
-                  React / Python
+                  {PERSONAL_INFO.cardStackValue}
                 </span>
               </div>
 
               <div className="bg-white/5 border border-white/10 rounded-md p-2.5 text-center">
-                <span className="block text-[9px] font-mono text-zinc-400 uppercase tracking-wider">
-                  Projects
+                <span className="block text-xs font-mono text-zinc-300 uppercase tracking-wider">
+                  {PERSONAL_INFO.cardProjectsLabel}
                 </span>
                 <span className="font-heading font-bold text-xs sm:text-sm text-white mt-0.5 block">
-                  {PERSONAL_INFO.metrics.featuredProjects}
+                  {PERSONAL_INFO.cardProjectsValue}
                 </span>
               </div>
             </div>
 
-            <div className="pt-3 border-t border-white/10 flex items-center gap-2 text-[11px] font-mono text-zinc-400">
-              <Terminal className="w-3.5 h-3.5 text-zinc-500 shrink-0" aria-hidden="true" />
-              <span className="truncate">Learning &amp; building practical software</span>
+            <div className="pt-3 border-t border-white/10 flex items-center gap-2 text-xs font-mono text-zinc-300">
+              <Terminal className="w-3.5 h-3.5 text-zinc-400 shrink-0" aria-hidden="true" />
+              <span className="truncate">{PERSONAL_INFO.cardFooterText}</span>
             </div>
           </div>
         </div>
@@ -349,10 +174,10 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
         <div className="max-w-7xl mx-auto px-6 sm:px-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div>
             <h2 className="font-heading font-extrabold text-sm sm:text-base tracking-[0.2em] uppercase text-white mb-1">
-              FOCUS &amp; APPROACH
+              {PERSONAL_INFO.bannerTitle}
             </h2>
-            <p className="text-xs sm:text-sm text-zinc-400 max-w-2xl leading-relaxed">
-              Combining structured frontend and backend development with foundational machine learning and data analysis to build clear, practical software tools.
+            <p className="text-xs sm:text-sm text-zinc-300 max-w-2xl leading-relaxed">
+              {PERSONAL_INFO.bannerText}
             </p>
           </div>
 
@@ -361,7 +186,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
             onClick={(e) => handleScrollTo(e, 'about')}
             className="editorial-action text-white hover:text-zinc-200 whitespace-nowrap self-start md:self-center"
           >
-            <span className="pipe">|</span> READ MORE <span className="pipe">|</span>
+            <span className="pipe">|</span> {UI_COPY.hero.readMore} <span className="pipe">|</span>
           </a>
         </div>
       </div>

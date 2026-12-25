@@ -1,6 +1,7 @@
 import React from 'react';
 import { SectionHeader } from './SectionHeader';
-import { PROJECTS_DATA } from '../data/portfolioData';
+import { PROJECTS_DATA } from '../data/projects';
+import { UI_COPY } from '../data/profile';
 import { Project } from '../types';
 import { Github, ExternalLink, ArrowUpRight, User, Users } from 'lucide-react';
 
@@ -13,8 +14,8 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
     <section id="projects" className="py-24 sm:py-32 border-b border-[#c8c8cc]">
       <div className="max-w-7xl mx-auto px-6 sm:px-12">
         <SectionHeader
-          title="FEATURED PROJECTS"
-          subtitle="Two selected projects demonstrating full-stack web development, structured workflows, and interactive data presentation."
+          title={UI_COPY.projects.title}
+          subtitle={UI_COPY.projects.subtitle}
           showDivider={true}
         />
 
@@ -33,19 +34,23 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
                     <span className="font-heading font-black text-2xl tracking-tight text-white leading-none">
                       {project.number}
                     </span>
-                    <span className="text-[11px] font-mono uppercase tracking-widest text-zinc-400">
+                    <span className="text-xs font-mono uppercase tracking-wider text-zinc-300">
                       {project.category}
                     </span>
                   </div>
 
                   <span
-                    className={`inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 border ${
+                    className={`inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider px-2.5 py-1 border ${
                       isSolo
-                        ? 'bg-emerald-950/90 text-emerald-300 border-emerald-500/60'
-                        : 'bg-blue-950/90 text-blue-300 border-blue-500/60'
+                        ? 'bg-emerald-950/90 text-emerald-200 border-emerald-500/60'
+                        : 'bg-blue-950/90 text-blue-200 border-blue-500/60'
                     }`}
                   >
-                    {isSolo ? <User className="w-3.5 h-3.5" aria-hidden="true" /> : <Users className="w-3.5 h-3.5" aria-hidden="true" />}
+                    {isSolo ? (
+                      <User className="w-3.5 h-3.5" aria-hidden="true" />
+                    ) : (
+                      <Users className="w-3.5 h-3.5" aria-hidden="true" />
+                    )}
                     {project.ownership}
                   </span>
                 </div>
@@ -53,7 +58,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
                 {/* Card Body */}
                 <div className="p-6 sm:p-8 flex flex-col flex-1">
                   <div className="flex-1">
-                    <div className="font-mono text-xs font-bold uppercase tracking-widest text-[#44444c] mb-2">
+                    <div className="font-mono text-xs font-bold uppercase tracking-widest text-[#3f3f46] mb-2">
                       // {project.subCategory}
                     </div>
 
@@ -61,25 +66,27 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
                       {project.title}
                     </h3>
 
-                    <p className="text-xs font-mono text-[#55555c] mb-4">
-                      {project.ownershipSummary}
+                    <p className="text-sm sm:text-base text-[#27272a] leading-relaxed mb-4">
+                      {project.cardDescription}
                     </p>
 
-                    <p className="text-sm sm:text-base text-[#333338] leading-relaxed mb-6">
-                      {project.description}
-                    </p>
+                    {project.note && (
+                      <p className="text-xs font-mono text-[#3f3f46] bg-[#e8e8eb] border-l-2 border-[#111111] px-3 py-2 mb-6">
+                        {project.note}
+                      </p>
+                    )}
                   </div>
 
                   {/* Tech Stack */}
                   <div className="pt-5 border-t border-black/10">
-                    <div className="text-[11px] font-heading font-bold uppercase tracking-wider text-[#55555c] mb-2.5">
-                      Technologies
+                    <div className="text-xs font-heading font-bold uppercase tracking-wider text-[#4a4a52] mb-2.5">
+                      {UI_COPY.projects.techHeading}
                     </div>
                     <div className="flex flex-wrap gap-2">
                       {project.techStack.map((tech) => (
                         <span
                           key={tech}
-                          className="font-mono text-[11px] font-semibold px-2.5 py-1 bg-[#e8e8eb] border border-[#c4c4c8] text-[#111111]"
+                          className="font-mono text-xs font-semibold px-2.5 py-1 bg-[#e8e8eb] border border-[#c4c4c8] text-[#111111]"
                         >
                           {tech}
                         </span>
@@ -93,9 +100,9 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
                   <button
                     type="button"
                     onClick={() => onSelectProject(project)}
-                    className="w-full py-3 px-4 font-heading text-xs font-bold uppercase tracking-wider border-2 border-[#111111] bg-[#111111] text-white hover:bg-transparent hover:text-[#111111] transition-colors duration-200 flex items-center justify-between cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#111111]"
+                    className="w-full min-h-[44px] py-3 px-4 font-heading text-xs font-bold uppercase tracking-wider border-2 border-[#111111] bg-[#111111] text-white hover:bg-transparent hover:text-[#111111] transition-colors duration-200 flex items-center justify-between cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#111111]"
                   >
-                    <span>View Project Details</span>
+                    <span>{UI_COPY.projects.detailsButton}</span>
                     <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
                   </button>
 
@@ -104,19 +111,19 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
                       href={project.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="py-2.5 px-3 font-heading text-[11px] font-bold uppercase tracking-wider border border-[#111111] bg-white text-[#111111] hover:bg-[#111111] hover:text-white transition-colors duration-200 flex items-center justify-center gap-1.5 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
+                      className="min-h-[44px] py-2.5 px-3 font-heading text-xs font-bold uppercase tracking-wider border border-[#111111] bg-white text-[#111111] hover:bg-[#111111] hover:text-white transition-colors duration-200 flex items-center justify-center gap-1.5 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
                     >
                       <Github className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                      <span>GitHub Repository</span>
+                      <span>{UI_COPY.projects.githubLink}</span>
                     </a>
                     <a
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="py-2.5 px-3 font-heading text-[11px] font-bold uppercase tracking-wider border border-[#111111] bg-white text-[#111111] hover:bg-[#111111] hover:text-white transition-colors duration-200 flex items-center justify-center gap-1.5 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
+                      className="min-h-[44px] py-2.5 px-3 font-heading text-xs font-bold uppercase tracking-wider border border-[#111111] bg-white text-[#111111] hover:bg-[#111111] hover:text-white transition-colors duration-200 flex items-center justify-center gap-1.5 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
                     >
                       <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                      <span>Live Demo</span>
+                      <span>{UI_COPY.projects.liveLink}</span>
                     </a>
                   </div>
                 </div>

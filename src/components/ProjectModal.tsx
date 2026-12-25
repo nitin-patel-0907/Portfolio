@@ -1,6 +1,7 @@
 import React from 'react';
 import { Project } from '../types';
-import { X, Github, ExternalLink, Layers, CheckSquare, User, Users } from 'lucide-react';
+import { UI_COPY } from '../data/profile';
+import { X, Github, ExternalLink, Layers, CheckSquare } from 'lucide-react';
 import { useAccessibleModal } from '../hooks/useAccessibleModal';
 
 interface ProjectModalProps {
@@ -13,8 +14,6 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
   const { modalRef } = useAccessibleModal({ isOpen, onClose });
 
   if (!project) return null;
-
-  const isSolo = project.ownership === 'SOLO PROJECT';
 
   return (
     <div
@@ -36,24 +35,17 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
             <span className="font-heading font-black text-base sm:text-lg text-white">
               PROJECT {project.number}
             </span>
-            <span className="text-zinc-600 hidden sm:inline">//</span>
-            <span
-              className={`inline-flex items-center gap-1 font-mono text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 border ${
-                isSolo
-                  ? 'bg-emerald-950/90 text-emerald-300 border-emerald-500/60'
-                  : 'bg-blue-950/90 text-blue-300 border-blue-500/60'
-              }`}
-            >
-              {isSolo ? <User className="w-3 h-3" aria-hidden="true" /> : <Users className="w-3 h-3" aria-hidden="true" />}
-              {project.ownership}
+            <span className="text-zinc-500 hidden sm:inline">//</span>
+            <span className="font-mono text-xs uppercase tracking-wider text-zinc-300">
+              {project.category}
             </span>
           </div>
 
           <button
             type="button"
             onClick={onClose}
-            className="p-2 text-zinc-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-            aria-label="Close project details"
+            className="min-w-[44px] min-h-[44px] flex items-center justify-center text-zinc-200 hover:text-white hover:bg-white/10 transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            aria-label={UI_COPY.projects.modalClose}
           >
             <X className="w-5 h-5" />
           </button>
@@ -61,9 +53,9 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
 
         {/* Modal Content */}
         <div className="p-5 sm:p-8 lg:p-10 space-y-7">
-          {/* Project Overview */}
+          {/* Header */}
           <section aria-labelledby="project-modal-title">
-            <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#44444c] block mb-1.5">
+            <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#3f3f46] block mb-1.5">
               // {project.subCategory}
             </span>
             <h3
@@ -72,82 +64,71 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
             >
               {project.title}
             </h3>
-            <h4 className="font-heading font-bold text-xs uppercase tracking-widest text-[#55555c] mt-5 mb-2">
-              Project Overview
-            </h4>
-            <p className="text-sm sm:text-base text-[#333338] leading-relaxed">
-              {project.overview}
+            <p className="text-sm sm:text-base text-[#27272a] leading-relaxed mt-3">
+              {project.cardDescription}
             </p>
           </section>
 
-          {/* Problem Statement & Approach */}
-          {(project.problemStatement || project.solution) && (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              {project.problemStatement && (
-                <div className="bg-white p-5 border border-[#c4c4c8]">
-                  <h4 className="font-heading font-extrabold text-xs tracking-widest uppercase text-[#111111] mb-2">
-                    Problem Statement
-                  </h4>
-                  <p className="text-xs sm:text-sm text-[#44444c] leading-relaxed">
-                    {project.problemStatement}
-                  </p>
-                </div>
-              )}
-
-              {project.solution && (
-                <div className="bg-white p-5 border border-[#c4c4c8]">
-                  <h4 className="font-heading font-extrabold text-xs tracking-widest uppercase text-[#111111] mb-2">
-                    {project.solutionHeading}
-                  </h4>
-                  <p className="text-xs sm:text-sm text-[#44444c] leading-relaxed">
-                    {project.solution}
-                  </p>
-                </div>
-              )}
+          {/* Problem & Approach */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div className="bg-white p-5 border border-[#c4c4c8]">
+              <h4 className="font-heading font-extrabold text-xs tracking-widest uppercase text-[#111111] mb-2">
+                {UI_COPY.projects.problemHeading}
+              </h4>
+              <p className="text-sm text-[#3f3f46] leading-relaxed">{project.problemStatement}</p>
             </div>
-          )}
+
+            <div className="bg-white p-5 border border-[#c4c4c8]">
+              <h4 className="font-heading font-extrabold text-xs tracking-widest uppercase text-[#111111] mb-2">
+                {project.solutionHeading}
+              </h4>
+              <p className="text-sm text-[#3f3f46] leading-relaxed">{project.solution}</p>
+            </div>
+          </div>
 
           {/* Key Features */}
-          {project.keyFeatures.length > 0 && (
-            <div>
-              <h4 className="font-heading font-extrabold text-xs sm:text-sm tracking-widest uppercase text-[#111111] mb-3 flex items-center gap-2">
-                <CheckSquare className="w-4 h-4 text-[#111111]" aria-hidden="true" />
-                <span>Key Features</span>
-              </h4>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                {project.keyFeatures.map((feature, idx) => (
-                  <li
-                    key={idx}
-                    className="flex items-start gap-2.5 p-3 bg-white border border-[#c4c4c8] text-xs sm:text-sm text-[#222226]"
-                  >
-                    <span className="font-mono font-bold text-[#111111] shrink-0">
-                      {String(idx + 1).padStart(2, '0')}.
-                    </span>
-                    <span className="leading-snug">{feature}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
+          <div>
+            <h4 className="font-heading font-extrabold text-xs sm:text-sm tracking-widest uppercase text-[#111111] mb-3 flex items-center gap-2">
+              <CheckSquare className="w-4 h-4 text-[#111111]" aria-hidden="true" />
+              <span>{UI_COPY.projects.featuresHeading}</span>
+            </h4>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              {project.keyFeatures.map((feature, idx) => (
+                <li
+                  key={feature}
+                  className="flex items-start gap-2.5 p-3 bg-white border border-[#c4c4c8] text-xs sm:text-sm text-[#222226]"
+                >
+                  <span className="font-mono font-bold text-[#111111] shrink-0">
+                    {String(idx + 1).padStart(2, '0')}.
+                  </span>
+                  <span className="leading-snug">{feature}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-          {/* Technical Architecture */}
+          {/* Data Flow */}
           {project.architecture && project.architecture.length > 0 && (
             <div>
               <h4 className="font-heading font-extrabold text-xs sm:text-sm tracking-widest uppercase text-[#111111] mb-3 flex items-center gap-2">
                 <Layers className="w-4 h-4 text-[#111111]" aria-hidden="true" />
-                <span>Technical Architecture</span>
+                <span>{UI_COPY.projects.architectureHeading}</span>
               </h4>
-              <div className="space-y-2">
+              <div className="flex flex-wrap items-center gap-2 bg-white border border-[#c4c4c8] p-4">
                 {project.architecture.map((step, idx) => (
-                  <div
-                    key={idx}
-                    className="flex items-start gap-3 p-3 bg-white border border-[#c4c4c8] text-xs sm:text-sm text-[#222226]"
-                  >
-                    <span className="font-mono font-bold text-[#111111] shrink-0">
-                      {String(idx + 1).padStart(2, '0')}.
+                  <React.Fragment key={step}>
+                    <span className="font-mono text-xs font-semibold px-2.5 py-1.5 bg-[#f5f5f7] border border-[#111111] text-[#111111]">
+                      {step}
                     </span>
-                    <span>{step}</span>
-                  </div>
+                    {idx < project.architecture!.length - 1 && (
+                      <span
+                        className="font-mono text-sm font-bold text-[#3f3f46]"
+                        aria-hidden="true"
+                      >
+                        →
+                      </span>
+                    )}
+                  </React.Fragment>
                 ))}
               </div>
             </div>
@@ -155,8 +136,8 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
 
           {/* Technology Stack */}
           <div>
-            <h4 className="font-heading font-extrabold text-xs tracking-widest uppercase text-[#55555c] mb-3">
-              Technology Stack
+            <h4 className="font-heading font-extrabold text-xs tracking-widest uppercase text-[#4a4a52] mb-3">
+              {UI_COPY.projects.stackHeading}
             </h4>
             <div className="flex flex-wrap gap-2">
               {project.techStack.map((tech) => (
@@ -170,24 +151,24 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
             </div>
           </div>
 
-          {/* Role / Project Collaboration */}
-          <div className="bg-white border-l-4 border-[#111111] border-y border-r border-y-[#c4c4c8] border-r-[#c4c4c8] p-5">
-            <h4 className="font-heading font-extrabold text-xs tracking-widest uppercase text-[#111111] mb-1.5">
-              {project.roleLabel}
-            </h4>
-            <p className="text-xs sm:text-sm text-[#333338] leading-relaxed">
-              {project.roleDescription}
-            </p>
-          </div>
+          {/* Single Ownership Statement */}
+          {project.roleDescription && (
+            <div className="bg-white border-l-4 border-[#111111] border-y border-r border-y-[#c4c4c8] border-r-[#c4c4c8] p-5">
+              <h4 className="font-heading font-extrabold text-xs tracking-widest uppercase text-[#111111] mb-1.5">
+                {project.roleLabel}
+              </h4>
+              <p className="text-sm text-[#27272a] leading-relaxed">{project.roleDescription}</p>
+            </div>
+          )}
 
-          {/* Repository & Live Demo Links */}
+          {/* Links */}
           <div className="pt-6 border-t-2 border-[#111111] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
             <button
               type="button"
               onClick={onClose}
-              className="px-5 py-3 font-heading text-xs font-bold uppercase tracking-wider border-2 border-[#111111] text-[#111111] hover:bg-black/5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
+              className="min-h-[44px] px-5 py-3 font-heading text-xs font-bold uppercase tracking-wider border-2 border-[#111111] text-[#111111] hover:bg-black/5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
             >
-              Close Details
+              {UI_COPY.projects.modalClose}
             </button>
 
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
@@ -195,19 +176,19 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-5 py-3 font-heading text-xs font-bold uppercase tracking-wider border-2 border-[#111111] bg-white text-[#111111] hover:bg-[#111111] hover:text-white transition-colors flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
+                className="min-h-[44px] px-5 py-3 font-heading text-xs font-bold uppercase tracking-wider border-2 border-[#111111] bg-white text-[#111111] hover:bg-[#111111] hover:text-white transition-colors flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
               >
                 <Github className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span>GitHub Repository</span>
+                <span>{UI_COPY.projects.githubLink}</span>
               </a>
               <a
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-5 py-3 font-heading text-xs font-bold uppercase tracking-wider border-2 border-[#111111] bg-[#111111] text-white hover:bg-black/85 transition-colors flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
+                className="min-h-[44px] px-5 py-3 font-heading text-xs font-bold uppercase tracking-wider border-2 border-[#111111] bg-[#111111] text-white hover:bg-black/85 transition-colors flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
               >
                 <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span>Live Demo</span>
+                <span>{UI_COPY.projects.liveLink}</span>
               </a>
             </div>
           </div>
@@ -216,3 +197,5 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
     </div>
   );
 };
+
+export default ProjectModal;

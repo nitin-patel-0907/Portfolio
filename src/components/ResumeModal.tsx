@@ -1,11 +1,8 @@
 import React from 'react';
 import { X, Printer } from 'lucide-react';
-import {
-  PERSONAL_INFO,
-  PROJECTS_DATA,
-  CERTIFICATIONS_DATA,
-  PORTFOLIO_URL,
-} from '../data/portfolioData';
+import { PERSONAL_INFO, PORTFOLIO_URL, UI_COPY } from '../data/profile';
+import { PROJECTS_DATA } from '../data/projects';
+import { CERTIFICATIONS_DATA } from '../data/certifications';
 import { useAccessibleModal } from '../hooks/useAccessibleModal';
 
 interface ResumeModalProps {
@@ -37,183 +34,147 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
         className="resume-print-dialog bg-[#ffffff] border-2 border-[#111111] max-w-4xl w-full max-h-[92vh] overflow-y-auto relative shadow-2xl my-auto text-[#111111] outline-none print:border-0 print:shadow-none print:max-w-none print:max-h-none print:overflow-visible print:m-0"
       >
         {/* Modal Controls Bar */}
-        <div className="sticky top-0 z-20 bg-[#0f0f11] text-white px-5 py-4 flex items-center justify-between gap-3 border-b-2 border-[#111111] print:hidden">
-          <div className="flex items-center gap-2 min-w-0">
-            <span className="font-heading font-bold text-xs sm:text-sm tracking-wider uppercase text-white truncate">
-              {PERSONAL_INFO.name} — Curriculum Vitae
-            </span>
-          </div>
+        <div className="sticky top-0 z-20 bg-[#0f0f11] text-white px-5 py-3 flex items-center justify-between gap-3 border-b-2 border-[#111111] print:hidden">
+          <span className="font-heading font-bold text-xs sm:text-sm tracking-wider uppercase text-white truncate">
+            {PERSONAL_INFO.name} — {UI_COPY.resume.modalTitleSuffix}
+          </span>
 
-          <div className="flex items-center gap-2.5 shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={handlePrint}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-heading font-bold uppercase tracking-wider bg-white text-black hover:bg-zinc-200 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 text-xs font-heading font-bold uppercase tracking-wider bg-white text-black hover:bg-zinc-200 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
               <Printer className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Print / Save PDF</span>
+              <span>{UI_COPY.resume.printButton}</span>
             </button>
             <button
               type="button"
               onClick={onClose}
-              className="p-1.5 text-zinc-300 hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-              aria-label="Close resume"
+              className="min-w-[44px] min-h-[44px] flex items-center justify-center text-zinc-200 hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              aria-label={UI_COPY.resume.closeButton}
             >
               <X className="w-5 h-5" />
             </button>
           </div>
         </div>
 
-        {/* Printable Resume Document */}
-        <article className="resume-print-content p-6 sm:p-10 space-y-6 bg-white font-sans text-[#111111] print:p-0 print:space-y-4">
+        {/* Single-Page A4 Printable Resume Document */}
+        <article className="resume-print-content p-6 sm:p-9 space-y-5 bg-white font-sans text-[#111111] print:p-0 print:space-y-3">
           {/* Header */}
-          <header className="border-b-2 border-[#111111] pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-3 print:flex-row print:items-end print:pb-3">
+          <header className="border-b-2 border-[#111111] pb-3 flex flex-col sm:flex-row sm:items-end justify-between gap-2 print:flex-row print:items-end print:pb-2.5">
             <div>
               <h1
                 id="resume-modal-title"
-                className="font-heading font-black text-3xl sm:text-4xl uppercase tracking-tight text-[#111111] print:text-3xl"
+                className="font-heading font-black text-3xl sm:text-4xl uppercase tracking-tight text-[#111111] print:text-[22pt] print:leading-tight"
               >
                 {PERSONAL_INFO.name}
               </h1>
-              <p className="font-heading text-xs sm:text-sm font-bold uppercase tracking-widest text-[#44444c] mt-1">
+              <p className="font-heading text-xs sm:text-sm font-bold uppercase tracking-widest text-[#3f3f46] mt-0.5 print:text-[9pt]">
                 {PERSONAL_INFO.role}
               </p>
             </div>
 
-            <div className="text-[11px] font-mono text-[#333338] space-y-0.5 sm:text-right print:text-right">
-              <div>Email: {PERSONAL_INFO.email}</div>
-              <div>Portfolio: {PORTFOLIO_URL.replace('https://', '').replace(/\/$/, '')}</div>
-              <div>GitHub: {PERSONAL_INFO.github.replace('https://', '')}</div>
-              <div>LinkedIn: {PERSONAL_INFO.linkedin.replace('https://www.', '').replace('https://', '')}</div>
+            <div className="text-xs font-mono text-[#27272a] space-y-0.5 sm:text-right print:text-right print:text-[8pt] print:leading-tight">
+              <div>{PERSONAL_INFO.email}</div>
+              <div>{PORTFOLIO_URL.replace('https://', '').replace(/\/$/, '')}</div>
+              <div>{PERSONAL_INFO.github.replace('https://', '')}</div>
+              <div>
+                {PERSONAL_INFO.linkedin.replace('https://www.', '').replace('https://', '')}
+              </div>
             </div>
           </header>
 
           {/* Profile Summary */}
           <section className="print-avoid-break">
-            <h2 className="font-heading font-black text-xs uppercase tracking-[0.2em] text-[#111111] border-b border-[#111111] pb-1 mb-2">
-              01. Profile Summary
+            <h2 className="font-heading font-black text-xs uppercase tracking-[0.18em] text-[#111111] border-b border-[#111111] pb-1 mb-1.5 print:text-[9pt]">
+              {UI_COPY.resume.summaryHeading}
             </h2>
-            <p className="text-xs sm:text-sm text-[#333338] leading-relaxed print:text-[10.5pt] print:leading-snug">
+            <p className="text-xs sm:text-sm text-[#27272a] leading-relaxed print:text-[9.2pt] print:leading-snug">
               {PERSONAL_INFO.bio}
-            </p>
-          </section>
-
-          {/* Education */}
-          <section className="print-avoid-break">
-            <h2 className="font-heading font-black text-xs uppercase tracking-[0.2em] text-[#111111] border-b border-[#111111] pb-1 mb-2">
-              02. Education
-            </h2>
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs sm:text-sm print:flex-row">
-              <strong className="font-heading font-bold text-[#111111]">
-                Artificial Intelligence &amp; Machine Learning Student
-              </strong>
-              <span className="font-mono text-xs text-[#55555c]">Ongoing</span>
-            </div>
-            <p className="text-xs text-[#44444c] mt-1 leading-relaxed print:text-[9.5pt]">
-              Relevant Areas of Study: Machine Learning Fundamentals, Data Structures &amp; Algorithms, Database Management Systems (SQL), Python Programming, and Web Application Development.
             </p>
           </section>
 
           {/* Technical Skills */}
           <section className="print-avoid-break">
-            <h2 className="font-heading font-black text-xs uppercase tracking-[0.2em] text-[#111111] border-b border-[#111111] pb-1 mb-2">
-              03. Technical Skills
+            <h2 className="font-heading font-black text-xs uppercase tracking-[0.18em] text-[#111111] border-b border-[#111111] pb-1 mb-1.5 print:text-[9pt]">
+              {UI_COPY.resume.skillsHeading}
             </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs print:grid-cols-2 print:gap-2 print:text-[9.5pt]">
-              <div>
-                <span className="font-bold text-[#111111]">Programming &amp; Web:</span> Python, SQL, JavaScript, TypeScript, React, Vite, HTML5, CSS3, Tailwind CSS.
-              </div>
-              <div>
-                <span className="font-bold text-[#111111]">Backend &amp; Cloud:</span> Express, Firebase Authentication, Cloud Firestore, Google Gemini API, Azure Cloud (AZ-900).
-              </div>
-              <div>
-                <span className="font-bold text-[#111111]">Data &amp; ML Foundations:</span> Pandas, NumPy, Scikit-learn, Exploratory Data Analysis (EDA).
-              </div>
-              <div>
-                <span className="font-bold text-[#111111]">Tools &amp; Exploring:</span> Git, GitHub; currently learning PyTorch, Deep Learning, FastAPI, and MLOps basics.
-              </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs print:grid-cols-2 print:gap-1.5 print:text-[8.8pt]">
+              {UI_COPY.resume.skillsGroups.map((group) => (
+                <div key={group.label}>
+                  <span className="font-bold text-[#111111]">{group.label}:</span> {group.items}.
+                </div>
+              ))}
             </div>
           </section>
 
-          {/* Featured Projects */}
+          {/* Featured Projects (Action + Tech + Result bullets) */}
           <section>
-            <h2 className="font-heading font-black text-xs uppercase tracking-[0.2em] text-[#111111] border-b border-[#111111] pb-1 mb-3">
-              04. Featured Projects
+            <h2 className="font-heading font-black text-xs uppercase tracking-[0.18em] text-[#111111] border-b border-[#111111] pb-1 mb-2 print:text-[9pt]">
+              {UI_COPY.resume.projectsHeading}
             </h2>
-            <div className="space-y-4 print:space-y-3">
+            <div className="space-y-3.5 print:space-y-2.5">
               {PROJECTS_DATA.map((proj) => (
                 <div
                   key={proj.id}
-                  className="print-avoid-break border-l-2 border-[#111111] pl-3.5 py-0.5 space-y-1.5"
+                  className="print-avoid-break border-l-2 border-[#111111] pl-3 space-y-1"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 print:flex-row">
-                    <h3 className="font-heading font-bold text-sm text-[#111111]">
+                    <h3 className="font-heading font-bold text-sm text-[#111111] print:text-[10pt]">
                       {proj.title}{' '}
-                      <span className="font-mono text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 bg-[#e8e8eb] border border-[#c4c4c8] text-[#111111] ml-1">
-                        {proj.ownership === 'SOLO PROJECT' ? 'Individual / Solo Project' : 'Team Project'}
+                      <span className="font-mono text-xs font-semibold px-1.5 py-0.5 bg-[#e8e8eb] border border-[#c4c4c8] text-[#111111] ml-1 print:text-[7.5pt]">
+                        {proj.ownership === 'SOLO PROJECT' ? 'Solo' : 'Team'}
                       </span>
                     </h3>
-                    <span className="font-mono text-[10px] text-[#55555c] shrink-0">
-                      Project {proj.number}
+                    <span className="font-mono text-xs text-[#3f3f46] shrink-0 print:text-[8pt]">
+                      {proj.techStack.join(', ')}
                     </span>
                   </div>
 
-                  <p className="text-xs text-[#333338] leading-relaxed print:text-[9.5pt] print:leading-snug">
-                    {proj.description}
-                  </p>
+                  <ul className="list-disc pl-4 space-y-0.5 text-xs text-[#27272a] leading-snug print:text-[8.8pt] print:leading-tight">
+                    {proj.resumeBullets.map((bullet) => (
+                      <li key={bullet}>{bullet}</li>
+                    ))}
+                  </ul>
 
-                  <div className="text-[11px] font-mono text-[#222226] print:text-[8.5pt]">
-                    <strong>Technologies:</strong> {proj.techStack.join(', ')}
-                  </div>
-
-                  <div className="flex flex-wrap gap-x-4 gap-y-1 text-[10.5px] font-mono text-[#44444c] print:text-[8pt]">
-                    <span>
-                      <strong>GitHub:</strong>{' '}
-                      <a
-                        href={proj.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="underline hover:text-[#111111]"
-                      >
-                        {proj.githubUrl.replace('https://', '')}
-                      </a>
-                    </span>
-                    <span>
-                      <strong>Demo:</strong>{' '}
-                      <a
-                        href={proj.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="underline hover:text-[#111111]"
-                      >
-                        {proj.liveUrl.replace('https://', '').replace(/\/$/, '')}
-                      </a>
-                    </span>
+                  <div className="flex flex-wrap gap-x-4 gap-y-0.5 text-xs font-mono text-[#3f3f46] print:text-[7.5pt]">
+                    <a
+                      href={proj.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline hover:text-[#111111]"
+                    >
+                      {proj.githubUrl.replace('https://', '')}
+                    </a>
+                    <a
+                      href={proj.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline hover:text-[#111111]"
+                    >
+                      {proj.liveUrl.replace('https://', '').replace(/\/$/, '')}
+                    </a>
                   </div>
                 </div>
               ))}
             </div>
           </section>
 
-          {/* Certifications */}
+          {/* Credentials */}
           <section>
-            <h2 className="font-heading font-black text-xs uppercase tracking-[0.2em] text-[#111111] border-b border-[#111111] pb-1 mb-3">
-              05. Verified Certifications
+            <h2 className="font-heading font-black text-xs uppercase tracking-[0.18em] text-[#111111] border-b border-[#111111] pb-1 mb-2 print:text-[9pt]">
+              {UI_COPY.resume.certificationsHeading}
             </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs print:grid-cols-2 print:gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs print:grid-cols-2 print:gap-1.5 print:text-[8.3pt]">
               {CERTIFICATIONS_DATA.map((cert) => (
                 <div
                   key={cert.id}
-                  className="print-avoid-break border-l-2 border-[#111111] pl-3 py-0.5"
+                  className="print-avoid-break border-l-2 border-[#111111] pl-2.5 py-0.5"
                 >
-                  <div className="font-bold text-[#111111] leading-snug print:text-[9.5pt]">
-                    {cert.title}
-                  </div>
-                  <div className="text-[10.5px] text-[#44444c] font-mono print:text-[8pt]">
-                    {cert.issuer} • {cert.date}
-                  </div>
-                  <div className="text-[10px] text-[#55555c] font-mono break-all print:text-[7.5pt]">
-                    ID: {cert.credentialId}
+                  <div className="font-bold text-[#111111] leading-snug">{cert.title}</div>
+                  <div className="text-xs text-[#3f3f46] font-mono print:text-[7.5pt]">
+                    {cert.type} · {cert.issuer} · {cert.date}
                   </div>
                 </div>
               ))}
@@ -226,20 +187,22 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
           <button
             type="button"
             onClick={onClose}
-            className="px-6 py-2.5 font-heading text-xs font-bold uppercase tracking-wider border-2 border-[#111111] hover:bg-black/5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
+            className="min-h-[44px] px-6 py-2.5 font-heading text-xs font-bold uppercase tracking-wider border-2 border-[#111111] hover:bg-black/5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
           >
-            Close
+            {UI_COPY.resume.closeButton}
           </button>
           <button
             type="button"
             onClick={handlePrint}
-            className="px-6 py-2.5 font-heading text-xs font-bold uppercase tracking-wider bg-[#111111] text-white hover:bg-black/85 flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
+            className="min-h-[44px] px-6 py-2.5 font-heading text-xs font-bold uppercase tracking-wider bg-[#111111] text-white hover:bg-black/85 flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
           >
             <Printer className="w-4 h-4" aria-hidden="true" />
-            <span>Print / Save as PDF</span>
+            <span>{UI_COPY.resume.printButton}</span>
           </button>
         </div>
       </div>
     </div>
   );
 };
+
+export default ResumeModal;

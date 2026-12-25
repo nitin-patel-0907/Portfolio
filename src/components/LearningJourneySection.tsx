@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { SectionHeader } from './SectionHeader';
-import { MILESTONES_DATA } from '../data/portfolioData';
+import { MILESTONES_DATA } from '../data/journey';
+import { UI_COPY } from '../data/profile';
 import { Milestone } from '../types';
 
 export const LearningJourneySection: React.FC = () => {
@@ -12,14 +13,17 @@ export const LearningJourneySection: React.FC = () => {
     <section id="journey" className="py-20 sm:py-28 border-b border-[#c8c8cc]">
       <div className="max-w-7xl mx-auto px-6 sm:px-12">
         <SectionHeader
-          title="LEARNING JOURNEY"
-          subtitle="Structured progression from core Python and SQL foundations to full-stack applications and ongoing exploration in machine learning."
+          title={UI_COPY.journey.title}
+          subtitle={UI_COPY.journey.subtitle}
           showDivider={true}
         />
 
         {/* Desktop Horizontal Timeline Track */}
         <div className="hidden lg:block relative mt-14 mb-16">
-          <div className="absolute top-6 left-[10%] right-[10%] h-[3px] bg-[#111111] z-0" aria-hidden="true" />
+          <div
+            className="absolute top-6 left-[10%] right-[10%] h-[3px] bg-[#111111] z-0"
+            aria-hidden="true"
+          />
 
           <div className="grid grid-cols-5 gap-4 relative z-10">
             {MILESTONES_DATA.map((milestone) => {
@@ -37,8 +41,8 @@ export const LearningJourneySection: React.FC = () => {
                       isSelected
                         ? 'bg-[#111111] text-white border-[#111111] scale-105 shadow-md ring-4 ring-black/10'
                         : milestone.isFuture
-                        ? 'bg-[#e5e5e5] text-[#55555c] border-dashed border-[#111111] group-hover:bg-[#111111] group-hover:text-white'
-                        : 'bg-[#dcdcdc] text-[#111111] border-[#111111] group-hover:bg-[#111111] group-hover:text-white'
+                          ? 'bg-[#e5e5e5] text-[#3f3f46] border-dashed border-[#111111] group-hover:bg-[#111111] group-hover:text-white'
+                          : 'bg-[#dcdcdc] text-[#111111] border-[#111111] group-hover:bg-[#111111] group-hover:text-white'
                     }`}
                   >
                     {milestone.step}
@@ -51,7 +55,7 @@ export const LearningJourneySection: React.FC = () => {
                         : 'border-[#c4c4c8] group-hover:border-[#111111]'
                     }`}
                   >
-                    <span className="text-[10px] font-mono uppercase tracking-widest text-[#55555c] block mb-1">
+                    <span className="text-xs font-mono uppercase tracking-wider text-[#4a4a52] block mb-1">
                       {milestone.period}
                     </span>
                     <h3 className="font-heading font-bold text-xs tracking-wider uppercase text-[#111111] leading-tight">
@@ -74,7 +78,7 @@ export const LearningJourneySection: React.FC = () => {
                 type="button"
                 aria-pressed={isSelected}
                 onClick={() => setSelectedMilestone(milestone)}
-                className={`w-full text-left bg-[#f5f5f7] border p-4 sm:p-5 cursor-pointer transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] ${
+                className={`w-full text-left bg-[#f5f5f7] border p-4 sm:p-5 min-h-[44px] cursor-pointer transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] ${
                   isSelected
                     ? 'border-2 border-[#111111] shadow-md'
                     : 'border-[#c4c4c8] hover:border-[#111111]'
@@ -89,13 +93,11 @@ export const LearningJourneySection: React.FC = () => {
                       {milestone.title}
                     </h3>
                   </div>
-                  <span className="text-[10px] font-mono text-[#55555c] shrink-0">
+                  <span className="text-xs font-mono text-[#4a4a52] shrink-0">
                     {milestone.period}
                   </span>
                 </div>
-                <p className="text-xs text-[#44444c] leading-relaxed">
-                  {milestone.description}
-                </p>
+                <p className="text-xs text-[#3f3f46] leading-relaxed">{milestone.description}</p>
               </button>
             );
           })}
@@ -119,21 +121,23 @@ export const LearningJourneySection: React.FC = () => {
                 </span>
               </div>
 
-              <p className="text-sm sm:text-base text-[#333338] leading-relaxed mb-6">
+              <p className="text-sm sm:text-base text-[#27272a] leading-relaxed mb-6">
                 {selectedMilestone.description}
               </p>
 
               <div>
                 <div className="font-heading text-xs font-bold uppercase tracking-widest text-[#111111] mb-3">
-                  Key Focus Areas:
+                  {UI_COPY.journey.highlightsHeading}
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   {selectedMilestone.highlights.map((h, idx) => (
                     <div
-                      key={idx}
+                      key={h}
                       className="p-3.5 bg-white border border-[#c4c4c8] text-xs text-[#222226] font-medium flex items-start gap-2"
                     >
-                      <span className="font-mono text-[#111111] font-bold shrink-0">0{idx + 1}.</span>
+                      <span className="font-mono text-[#111111] font-bold shrink-0">
+                        0{idx + 1}.
+                      </span>
                       <span>{h}</span>
                     </div>
                   ))}
