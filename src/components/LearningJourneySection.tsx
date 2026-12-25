@@ -97,7 +97,7 @@ export const LearningJourneySection: React.FC = () => {
                     {milestone.period}
                   </span>
                 </div>
-                <p className="text-xs text-[#3f3f46] leading-relaxed">{milestone.description}</p>
+                <p className="text-sm text-[#3f3f46] leading-relaxed">{milestone.description}</p>
               </button>
             );
           })}
@@ -133,7 +133,7 @@ export const LearningJourneySection: React.FC = () => {
                   {selectedMilestone.highlights.map((h, idx) => (
                     <div
                       key={h}
-                      className="p-3.5 bg-white border border-[#c4c4c8] text-xs text-[#222226] font-medium flex items-start gap-2"
+                      className="p-3.5 bg-white border border-[#c4c4c8] text-sm text-[#222226] font-medium flex items-start gap-2"
                     >
                       <span className="font-mono text-[#111111] font-bold shrink-0">
                         0{idx + 1}.

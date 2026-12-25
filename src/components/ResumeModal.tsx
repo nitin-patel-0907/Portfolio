@@ -1,6 +1,12 @@
 import React from 'react';
 import { X, Printer } from 'lucide-react';
-import { PERSONAL_INFO, PORTFOLIO_URL, UI_COPY } from '../data/profile';
+import {
+  EDUCATION_DATA,
+  EXPERIENCE_DATA,
+  PERSONAL_INFO,
+  PORTFOLIO_URL,
+  UI_COPY,
+} from '../data/profile';
 import { PROJECTS_DATA } from '../data/projects';
 import { CERTIFICATIONS_DATA } from '../data/certifications';
 import { useAccessibleModal } from '../hooks/useAccessibleModal';
@@ -18,6 +24,10 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
   const handlePrint = () => {
     window.print();
   };
+
+  let sectionIndex = 0;
+  const nextSectionLabel = (heading: string) =>
+    `${String(++sectionIndex).padStart(2, '0')}. ${heading}`;
 
   return (
     <div
@@ -88,7 +98,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
           {/* Profile Summary */}
           <section className="print-avoid-break">
             <h2 className="font-heading font-black text-xs uppercase tracking-[0.18em] text-[#111111] border-b border-[#111111] pb-1 mb-1.5 print:text-[9pt]">
-              {UI_COPY.resume.summaryHeading}
+              {nextSectionLabel(UI_COPY.resume.summaryHeading)}
             </h2>
             <p className="text-xs sm:text-sm text-[#27272a] leading-relaxed print:text-[9.2pt] print:leading-snug">
               {PERSONAL_INFO.bio}
@@ -98,7 +108,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
           {/* Technical Skills */}
           <section className="print-avoid-break">
             <h2 className="font-heading font-black text-xs uppercase tracking-[0.18em] text-[#111111] border-b border-[#111111] pb-1 mb-1.5 print:text-[9pt]">
-              {UI_COPY.resume.skillsHeading}
+              {nextSectionLabel(UI_COPY.resume.skillsHeading)}
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs print:grid-cols-2 print:gap-1.5 print:text-[8.8pt]">
               {UI_COPY.resume.skillsGroups.map((group) => (
@@ -112,7 +122,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
           {/* Featured Projects (Action + Tech + Result bullets) */}
           <section>
             <h2 className="font-heading font-black text-xs uppercase tracking-[0.18em] text-[#111111] border-b border-[#111111] pb-1 mb-2 print:text-[9pt]">
-              {UI_COPY.resume.projectsHeading}
+              {nextSectionLabel(UI_COPY.resume.projectsHeading)}
             </h2>
             <div className="space-y-3.5 print:space-y-2.5">
               {PROJECTS_DATA.map((proj) => (
@@ -161,10 +171,65 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
             </div>
           </section>
 
+          {/* Education (rendered when supplied) */}
+          {EDUCATION_DATA.length > 0 && (
+            <section className="print-avoid-break">
+              <h2 className="font-heading font-black text-xs uppercase tracking-[0.18em] text-[#111111] border-b border-[#111111] pb-1 mb-2 print:text-[9pt]">
+                {nextSectionLabel(UI_COPY.resume.educationHeading)}
+              </h2>
+              <div className="space-y-2 text-xs print:text-[8.8pt]">
+                {EDUCATION_DATA.map((edu) => (
+                  <div
+                    key={`${edu.degree}-${edu.institute}`}
+                    className="border-l-2 border-[#111111] pl-3"
+                  >
+                    <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 print:flex-row">
+                      <span className="font-bold text-[#111111]">{edu.degree}</span>
+                      <span className="font-mono text-[#3f3f46] shrink-0 print:text-[8pt]">
+                        {edu.startYear} – {edu.graduationYear}
+                      </span>
+                    </div>
+                    <div className="text-[#27272a]">
+                      {edu.institute}
+                      {edu.cgpa ? ` · CGPA: ${edu.cgpa}` : ''}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* Experience (rendered when supplied) */}
+          {EXPERIENCE_DATA.length > 0 && (
+            <section className="print-avoid-break">
+              <h2 className="font-heading font-black text-xs uppercase tracking-[0.18em] text-[#111111] border-b border-[#111111] pb-1 mb-2 print:text-[9pt]">
+                {nextSectionLabel(UI_COPY.resume.experienceHeading)}
+              </h2>
+              <div className="space-y-2 text-xs print:text-[8.8pt]">
+                {EXPERIENCE_DATA.map((exp) => (
+                  <div
+                    key={`${exp.employer}-${exp.title}`}
+                    className="border-l-2 border-[#111111] pl-3"
+                  >
+                    <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 print:flex-row">
+                      <span className="font-bold text-[#111111]">
+                        {exp.title} — {exp.employer}
+                      </span>
+                      <span className="font-mono text-[#3f3f46] shrink-0 print:text-[8pt]">
+                        {exp.dates}
+                      </span>
+                    </div>
+                    <p className="text-[#27272a] leading-snug">{exp.work}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
           {/* Credentials */}
           <section>
             <h2 className="font-heading font-black text-xs uppercase tracking-[0.18em] text-[#111111] border-b border-[#111111] pb-1 mb-2 print:text-[9pt]">
-              {UI_COPY.resume.certificationsHeading}
+              {nextSectionLabel(UI_COPY.resume.certificationsHeading)}
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs print:grid-cols-2 print:gap-1.5 print:text-[8.3pt]">
               {CERTIFICATIONS_DATA.map((cert) => (

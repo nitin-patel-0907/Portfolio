@@ -121,7 +121,7 @@ export const CertificationsSection: React.FC<CertificationsSectionProps> = ({
                     href={azureCert.verificationUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 sm:flex-none min-h-[44px] py-2 px-4 font-heading text-xs font-bold uppercase tracking-wider bg-[#005a9e] text-white hover:bg-[#004578] transition-colors flex items-center justify-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
+                    className="flex-1 sm:flex-none min-h-[44px] py-2 px-4 font-heading text-xs font-bold uppercase tracking-wider border-2 border-[#111111] bg-[#111111] text-white hover:bg-transparent hover:text-[#111111] transition-colors flex items-center justify-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
                   >
                     <span>{azureCert.verifyLabel}</span>
                     <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />

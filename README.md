@@ -1,6 +1,6 @@
 # Nitin Patel — Portfolio
 
-Personal portfolio for Nitin Patel (AI/ML Student · Full-Stack Developer).
+Personal portfolio for Nitin Patel (AI/ML Engineer).
 
 ## Stack
 
@@ -31,6 +31,7 @@ The dev server starts on `http://localhost:3000`.
 - `npm run lint` — run `tsc --noEmit` and ESLint
 - `npm run format` — format files with Prettier
 - `npm run format:check` — verify Prettier formatting
+- `npm test` — run unit tests for contact validation helpers
 
 ## Deployment (Vercel)
 

@@ -116,7 +116,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
           <div className="absolute inset-0 bg-[radial-gradient(#27272a_1px,transparent_1px)] [background-size:24px_24px] opacity-20 pointer-events-none" />
 
           {/* Technical Identity Card */}
-          <div className="relative z-10 w-full max-w-[325px] sm:max-w-[340px] bg-[#161619]/90 border border-white/15 rounded-xl p-5 sm:p-6 backdrop-blur-md shadow-2xl">
+          <div className="relative z-10 w-full max-w-[360px] bg-[#161619]/90 border border-white/15 rounded-xl p-5 sm:p-6 backdrop-blur-md shadow-2xl">
             <div className="flex items-center justify-between border-b border-white/10 pb-3.5 mb-4">
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-emerald-400" aria-hidden="true" />
@@ -141,12 +141,12 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-2.5 mb-4">
+            <div className="grid grid-cols-[1.55fr_1fr] gap-2.5 mb-4">
               <div className="bg-white/5 border border-white/10 rounded-md p-2.5 text-center">
                 <span className="block text-xs font-mono text-zinc-300 uppercase tracking-wider">
                   {PERSONAL_INFO.cardStackLabel}
                 </span>
-                <span className="font-heading font-bold text-xs sm:text-sm text-white mt-0.5 block truncate">
+                <span className="font-heading font-bold text-xs sm:text-[13px] text-white mt-0.5 block whitespace-nowrap">
                   {PERSONAL_INFO.cardStackValue}
                 </span>
               </div>

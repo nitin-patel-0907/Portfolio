@@ -108,7 +108,7 @@ export const CertificateVisualCard: React.FC<CertificateVisualCardProps> = ({
             </svg>
           </div>
 
-          <div className="font-mono text-[11px] text-blue-100 font-bold tracking-wider">
+          <div className="font-mono text-xs text-blue-100 font-bold tracking-wider truncate w-full">
             {cert.cardFooterNote}
           </div>
         </div>
@@ -117,27 +117,27 @@ export const CertificateVisualCard: React.FC<CertificateVisualCardProps> = ({
     case 'gemini':
       return (
         <div
-          className={`relative bg-white border border-[#dadce0] rounded-md overflow-hidden flex flex-col justify-between shadow-sm text-center ${compact ? 'p-3 h-36 w-full' : 'p-5 h-64'}`}
+          className={`relative bg-white border border-[#dadce0] rounded-md overflow-hidden flex flex-col justify-between shadow-sm text-center ${compact ? 'p-2.5 h-36 w-full' : 'p-5 h-64'}`}
         >
-          <div className="flex items-center justify-between border-b border-[#f1f3f4] pb-1.5 gap-2">
+          <div className="flex items-center justify-between border-b border-[#f1f3f4] pb-1 gap-2">
             <div className="flex items-center gap-1.5 min-w-0">
               <IssuerLogo issuer="google" size={16} />
-              <span className="font-sans font-semibold text-[11px] text-[#3c4043] truncate">
+              <span className="font-sans font-semibold text-xs text-[#3c4043] truncate">
                 {cert.issuer}
               </span>
             </div>
             {cert.cardStatusText && (
-              <span className="text-[11px] font-mono font-bold text-[#1558b0] bg-[#e8f0fe] px-1.5 py-0.5 rounded shrink-0">
+              <span className="text-xs font-mono font-bold text-[#1558b0] bg-[#e8f0fe] px-1.5 py-0.5 rounded shrink-0 leading-none">
                 {cert.cardStatusText}
               </span>
             )}
           </div>
 
-          <div className="flex flex-col items-center my-auto py-1">
+          <div className="flex flex-col items-center my-auto py-0.5">
             <svg
               viewBox="0 0 60 60"
               aria-hidden="true"
-              className={`${compact ? 'w-7 h-7' : 'w-10 h-10'} mb-1`}
+              className={`${compact ? 'w-6 h-6 mb-0.5' : 'w-10 h-10 mb-1'}`}
             >
               <defs>
                 <linearGradient id={geminiGradId} x1="0%" y1="0%" x2="100%" y2="100%">
@@ -156,14 +156,14 @@ export const CertificateVisualCard: React.FC<CertificateVisualCardProps> = ({
             <h4 className="font-sans font-extrabold text-xs sm:text-sm text-[#202124] tracking-tight leading-tight">
               {cert.cardHeading}
             </h4>
-            <span className="inline-block bg-[#1558b0] text-white text-[10.5px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full my-0.5">
+            <span className="inline-block bg-[#1558b0] text-white text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-full mt-0.5 leading-none">
               {cert.cardSubheading}
             </span>
           </div>
 
-          <div className="pt-1 border-t border-[#f1f3f4] flex items-center justify-between gap-2 text-[10.5px] font-mono text-[#3c4043]">
-            <span>{cert.cardFooterNote}</span>
-            <span className="font-bold text-[#1558b0]">ID: {cert.displayId}</span>
+          <div className="pt-1 border-t border-[#f1f3f4] flex items-center justify-between gap-2 text-xs font-mono text-[#3c4043] leading-tight">
+            <span className="truncate">{cert.cardFooterNote}</span>
+            <span className="font-bold text-[#1558b0] shrink-0">ID: {cert.displayId}</span>
           </div>
         </div>
       );
@@ -182,25 +182,25 @@ export const CertificateVisualCard: React.FC<CertificateVisualCardProps> = ({
             </div>
             <div className="flex items-center gap-1 bg-[#f0f4f8] px-1.5 py-0.5 rounded">
               <IssuerLogo issuer="forage" size={14} />
-              <span className="font-heading font-extrabold text-[11px] text-[#1b365d]">Forage</span>
+              <span className="font-heading font-extrabold text-xs text-[#1b365d]">Forage</span>
             </div>
           </div>
 
-          <div className="my-auto py-1">
-            <div className="text-[10.5px] font-mono uppercase tracking-wider text-[#52525b]">
+          <div className="my-auto py-0.5">
+            <div className="text-xs font-mono uppercase tracking-wider text-[#52525b] truncate">
               {cert.cardFooterNote}
             </div>
-            <div className="font-heading font-extrabold text-xs sm:text-sm text-[#111111] leading-snug my-0.5">
+            <div className="font-heading font-extrabold text-xs sm:text-sm text-[#111111] leading-snug truncate">
               {cert.cardHeading}
             </div>
-            <div className="text-[10.5px] text-[#3f3f46] font-mono">
+            <div className="text-xs text-[#3f3f46] font-mono truncate">
               {cert.cardSubheading}
               {cert.shortDate ? ` · ${cert.shortDate}` : ''}
             </div>
           </div>
 
           {cert.cardTasksSummary && (
-            <div className="bg-[#f4f4f6] px-2 py-1 rounded border border-[#e4e4e7] text-[10.5px] text-[#27272a] font-mono flex items-center gap-1">
+            <div className="bg-[#f4f4f6] px-2 py-0.5 rounded border border-[#e4e4e7] text-xs text-[#27272a] font-mono flex items-center gap-1">
               <span className="text-blue-700 font-bold" aria-hidden="true">
                 ✓
               </span>
@@ -228,25 +228,25 @@ export const CertificateVisualCard: React.FC<CertificateVisualCardProps> = ({
             </div>
             <div className="flex items-center gap-1 bg-[#fff8e7] px-1.5 py-0.5 rounded pr-3">
               <IssuerLogo issuer="forage" size={13} />
-              <span className="font-heading font-extrabold text-[11px] text-[#1b365d]">Forage</span>
+              <span className="font-heading font-extrabold text-xs text-[#1b365d]">Forage</span>
             </div>
           </div>
 
-          <div className="my-auto py-1">
-            <div className="text-[10.5px] font-mono uppercase tracking-wider text-[#52525b]">
+          <div className="my-auto py-0.5">
+            <div className="text-xs font-mono uppercase tracking-wider text-[#52525b] truncate">
               {cert.cardFooterNote}
             </div>
-            <div className="font-heading font-extrabold text-xs sm:text-sm text-[#111111] leading-snug my-0.5">
+            <div className="font-heading font-extrabold text-xs sm:text-sm text-[#111111] leading-snug truncate">
               {cert.cardHeading}
             </div>
-            <div className="text-[10.5px] text-[#3f3f46] font-mono">
+            <div className="text-xs text-[#3f3f46] font-mono truncate">
               {cert.cardSubheading}
               {cert.shortDate ? ` · ${cert.shortDate}` : ''}
             </div>
           </div>
 
           {cert.cardTasksSummary && (
-            <div className="bg-[#fff9ef] px-2 py-1 rounded border border-[#ffe0b2] text-[10.5px] text-[#5d4037] font-mono flex items-center gap-1">
+            <div className="bg-[#fff9ef] px-2 py-0.5 rounded border border-[#ffe0b2] text-xs text-[#5d4037] font-mono flex items-center gap-1">
               <span className="text-amber-700 font-bold" aria-hidden="true">
                 ✓
               </span>
@@ -267,27 +267,27 @@ export const CertificateVisualCard: React.FC<CertificateVisualCardProps> = ({
               <span className="font-sans font-bold text-xs text-[#0e6b2f]">{cert.issuer}</span>
             </div>
             {cert.cardStatusText && (
-              <span className="text-[10.5px] font-mono font-bold text-[#0e6b2f] bg-[#e8f5e9] px-1.5 py-0.5 rounded">
+              <span className="text-xs font-mono font-bold text-[#0e6b2f] bg-[#e8f5e9] px-1.5 py-0.5 rounded shrink-0">
                 {cert.cardStatusText}
               </span>
             )}
           </div>
 
-          <div className="flex flex-col items-center my-auto py-1">
-            <div className="font-serif italic text-[11px] text-[#3f3f46]">
+          <div className="flex flex-col items-center my-auto py-0.5">
+            <div className="font-serif italic text-xs text-[#3f3f46] leading-tight">
               {cert.cardSubheading}
             </div>
             <div className="bg-[#111111] text-white font-mono font-bold text-xs px-3 py-0.5 rounded my-1 tracking-wider">
               {cert.cardHeading}
             </div>
             {cert.shortDate && (
-              <div className="text-[10.5px] font-mono text-[#3f3f46]">{cert.shortDate}</div>
+              <div className="text-xs font-mono text-[#3f3f46] leading-tight">{cert.shortDate}</div>
             )}
           </div>
 
-          <div className="pt-1 border-t border-[#e0e0e0] flex items-center justify-between gap-2 text-[10.5px] font-mono text-[#3f3f46]">
-            <span>ID: {cert.displayId}</span>
-            <span className="font-bold text-[#0e6b2f]">{cert.cardFooterNote}</span>
+          <div className="pt-1 border-t border-[#e0e0e0] flex items-center justify-between gap-2 text-xs font-mono text-[#3f3f46]">
+            <span className="truncate">ID: {cert.displayId}</span>
+            <span className="font-bold text-[#0e6b2f] shrink-0">{cert.cardFooterNote}</span>
           </div>
         </div>
       );
@@ -304,22 +304,22 @@ export const CertificateVisualCard: React.FC<CertificateVisualCardProps> = ({
                 tcs <span className="text-cyan-200 font-normal">iON</span>
               </span>
             </div>
-            <div className="font-heading font-bold text-[10.5px] tracking-widest uppercase bg-white/20 px-1.5 py-0.5 rounded">
+            <div className="font-heading font-bold text-xs tracking-widest uppercase bg-white/20 px-1.5 py-0.5 rounded shrink-0">
               TATA
             </div>
           </div>
 
-          <div className="p-2 text-center my-auto">
-            <div className="font-serif font-bold text-[11px] text-[#111111]">
+          <div className="px-2 py-1 text-center my-auto">
+            <div className="font-serif font-bold text-xs text-[#111111] leading-tight">
               {cert.cardFooterNote}
             </div>
-            <div className="font-heading font-extrabold text-xs sm:text-sm text-[#004a80] mt-0.5">
+            <div className="font-heading font-extrabold text-xs sm:text-sm text-[#004a80] mt-0.5 leading-tight truncate">
               {cert.cardHeading}
             </div>
-            <div className="text-[10.5px] text-[#3f3f46] font-mono">{cert.cardSubheading}</div>
+            <div className="text-xs text-[#3f3f46] font-mono truncate">{cert.cardSubheading}</div>
           </div>
 
-          <div className="px-3 py-1.5 bg-[#f4f7fa] border-t border-[#e2e8f0] flex items-center justify-between gap-2 text-[10.5px] font-mono text-[#334155]">
+          <div className="px-3 py-1 bg-[#f4f7fa] border-t border-[#e2e8f0] flex items-center justify-between gap-2 text-xs font-mono text-[#334155]">
             <span className="truncate">ID: {cert.displayId}</span>
             {cert.cardStatusText && (
               <span className="font-bold text-[#004a80] shrink-0">{cert.cardStatusText}</span>

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Cpu, BarChart3, Code2 } from 'lucide-react';
+import { Cpu, BarChart3, Sparkles } from 'lucide-react';
 import { SectionHeader } from './SectionHeader';
 import { PILLARS, PERSONAL_INFO, UI_COPY } from '../data/profile';
 
@@ -12,8 +12,10 @@ export const AboutSection: React.FC = () => {
         return (
           <BarChart3 className="w-8 h-8 text-[#111111]" strokeWidth={1.75} aria-hidden="true" />
         );
-      case 'DEV':
-        return <Code2 className="w-8 h-8 text-[#111111]" strokeWidth={1.75} aria-hidden="true" />;
+      case 'AI':
+        return (
+          <Sparkles className="w-8 h-8 text-[#111111]" strokeWidth={1.75} aria-hidden="true" />
+        );
       default:
         return <Cpu className="w-8 h-8 text-[#111111]" strokeWidth={1.75} aria-hidden="true" />;
     }

@@ -64,9 +64,6 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
             >
               {project.title}
             </h3>
-            <p className="text-sm sm:text-base text-[#27272a] leading-relaxed mt-3">
-              {project.cardDescription}
-            </p>
           </section>
 
           {/* Problem & Approach */}
@@ -85,6 +82,13 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
               <p className="text-sm text-[#3f3f46] leading-relaxed">{project.solution}</p>
             </div>
           </div>
+
+          {/* Note (stated once in modal) */}
+          {project.note && (
+            <p className="text-xs sm:text-sm font-mono text-[#27272a] bg-white border-l-4 border-[#111111] border-y border-r border-y-[#c4c4c8] border-r-[#c4c4c8] px-4 py-3 leading-relaxed">
+              {project.note}
+            </p>
+          )}
 
           {/* Key Features */}
           <div>

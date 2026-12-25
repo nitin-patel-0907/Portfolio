@@ -66,15 +66,9 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
                       {project.title}
                     </h3>
 
-                    <p className="text-sm sm:text-base text-[#27272a] leading-relaxed mb-4">
+                    <p className="text-sm sm:text-base text-[#27272a] leading-relaxed mb-6 lg:line-clamp-2">
                       {project.cardDescription}
                     </p>
-
-                    {project.note && (
-                      <p className="text-xs font-mono text-[#3f3f46] bg-[#e8e8eb] border-l-2 border-[#111111] px-3 py-2 mb-6">
-                        {project.note}
-                      </p>
-                    )}
                   </div>
 
                   {/* Tech Stack */}
@@ -111,7 +105,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
                       href={project.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="min-h-[44px] py-2.5 px-3 font-heading text-xs font-bold uppercase tracking-wider border border-[#111111] bg-white text-[#111111] hover:bg-[#111111] hover:text-white transition-colors duration-200 flex items-center justify-center gap-1.5 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
+                      className="min-h-[44px] py-2.5 px-3 font-heading text-xs font-bold uppercase tracking-wider border-2 border-[#111111] bg-white text-[#111111] hover:bg-[#111111] hover:text-white transition-colors duration-200 flex items-center justify-center gap-1.5 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
                     >
                       <Github className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                       <span>{UI_COPY.projects.githubLink}</span>
@@ -120,7 +114,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="min-h-[44px] py-2.5 px-3 font-heading text-xs font-bold uppercase tracking-wider border border-[#111111] bg-white text-[#111111] hover:bg-[#111111] hover:text-white transition-colors duration-200 flex items-center justify-center gap-1.5 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
+                      className="min-h-[44px] py-2.5 px-3 font-heading text-xs font-bold uppercase tracking-wider border-2 border-[#111111] bg-white text-[#111111] hover:bg-[#111111] hover:text-white transition-colors duration-200 flex items-center justify-center gap-1.5 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
                     >
                       <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                       <span>{UI_COPY.projects.liveLink}</span>

@@ -3,26 +3,44 @@ export const PORTFOLIO_URL = 'https://portfolio-ni-tin.vercel.app/';
 export const PERSONAL_INFO = {
   name: 'Nitin Patel',
   initials: 'NP',
-  role: 'AI/ML Student · Full-Stack Developer',
-  shortRole: 'AI/ML Student',
-  tagline:
-    'I build React and TypeScript apps and study machine learning with Python and scikit-learn.',
-  bio: 'AI/ML student. I build web apps with React, TypeScript and Firebase, and analyse data with Python and SQL. Now learning PyTorch and FastAPI.',
+  role: 'AI/ML Engineer',
+  shortRole: 'AI/ML Engineer',
+  tagline: 'I build machine learning workflows and AI-powered apps with Python.',
+  bio: 'I work with Python, SQL and scikit-learn to prepare data and evaluate models. I also build apps that use AI APIs. Now learning deep learning with PyTorch.',
   email: 'nitinpatel7337@gmail.com',
   github: 'https://github.com/nitin-patel-0907',
   linkedin: 'https://www.linkedin.com/in/nitin-patel-0b484738a',
-  status: 'Open to AI/ML and software internships',
+  status: 'Open to AI/ML roles and internships',
   bannerTitle: 'Focus & Approach',
-  bannerText: 'Web apps first, backed by data analysis and ML fundamentals.',
+  bannerText: 'From data preparation to AI features in working apps.',
   cardBadge: 'Portfolio',
-  cardScope: 'AI/ML & Web',
-  cardSubtitle: 'Artificial Intelligence & ML',
+  cardScope: 'Machine Learning',
+  cardSubtitle: 'Python · Models · Applied AI',
   cardStackLabel: 'Core Stack',
-  cardStackValue: 'React / Python',
+  cardStackValue: 'Python / scikit-learn',
   cardProjectsLabel: 'Projects',
   cardProjectsValue: '02 Featured',
-  cardFooterText: 'Web apps, data, and ML fundamentals',
+  cardFooterText: 'Data, models and AI apps',
 };
+
+export interface EducationEntry {
+  degree: string;
+  institute: string;
+  startYear: string;
+  graduationYear: string;
+  cgpa?: string;
+}
+
+export interface ExperienceEntry {
+  employer: string;
+  title: string;
+  dates: string;
+  work: string;
+}
+
+// Skipped in UI until supplied by the user.
+export const EDUCATION_DATA: EducationEntry[] = [];
+export const EXPERIENCE_DATA: ExperienceEntry[] = [];
 
 export const NAV_LINKS = [
   { name: 'About me', href: '#about', id: 'about' },
@@ -66,7 +84,7 @@ export const UI_COPY = {
   },
   projects: {
     title: 'FEATURED PROJECTS',
-    subtitle: 'One solo full-stack app and one team dashboard.',
+    subtitle: 'One solo applied AI app and one team dashboard.',
     techHeading: 'Technologies',
     detailsButton: 'View Project Details',
     githubLink: 'GitHub Repository',
@@ -98,7 +116,7 @@ export const UI_COPY = {
   },
   journey: {
     title: 'LEARNING JOURNEY',
-    subtitle: 'From Python basics to full-stack and ML.',
+    subtitle: 'From Python basics to applied AI and models.',
     highlightsHeading: 'Focus Areas:',
   },
   contact: {
@@ -134,26 +152,28 @@ export const UI_COPY = {
     modalTitleSuffix: 'Curriculum Vitae',
     printButton: 'Print / Save PDF',
     closeButton: 'Close',
-    summaryHeading: '01. Profile Summary',
-    skillsHeading: '02. Technical Skills',
-    projectsHeading: '03. Projects',
-    certificationsHeading: '04. Credentials',
+    summaryHeading: 'Profile Summary',
+    skillsHeading: 'Technical Skills',
+    projectsHeading: 'Projects',
+    educationHeading: 'Education',
+    experienceHeading: 'Experience',
+    certificationsHeading: 'Credentials',
     skillsGroups: [
       {
-        label: 'Web & Backend',
-        items: 'React, TypeScript, Vite, Tailwind CSS, Express, Firebase Auth, Cloud Firestore',
+        label: 'ML & Data',
+        items: 'Python, scikit-learn, Pandas, NumPy, SQL, exploratory data analysis',
       },
       {
-        label: 'Data & ML',
-        items: 'Python, SQL, Pandas, NumPy, scikit-learn, exploratory data analysis',
+        label: 'Applied AI & Apps',
+        items: 'Google Gemini API, Express, Firebase Auth, Cloud Firestore, React, TypeScript',
       },
       {
         label: 'Cloud & Tools',
-        items: 'Microsoft Azure (AZ-900), Git, GitHub, HTML5, CSS3, JavaScript',
+        items: 'Microsoft Azure (AZ-900), Git, JavaScript, HTML & CSS',
       },
       {
         label: 'Learning',
-        items: 'PyTorch, Deep Learning, FastAPI, MLOps basics',
+        items: 'Deep Learning, PyTorch, FastAPI, MLOps basics',
       },
     ],
   },
@@ -170,18 +190,18 @@ export const PILLARS = [
   {
     watermark: 'ML',
     title: 'MACHINE LEARNING',
-    description: 'Train and evaluate supervised models with scikit-learn.',
+    description: 'Prepare data, train models and measure results.',
     details: [
       'Preprocessing pipelines',
       'Classification and regression',
       'Cross-validation',
-      'SHAP feature importance',
+      'Evaluation metrics',
     ],
   },
   {
     watermark: 'DA',
     title: 'DATA',
-    description: 'Clean and query tabular data.',
+    description: 'Clean, query and explore tabular data.',
     details: [
       'SQL joins and aggregation',
       'Pandas and NumPy',
@@ -190,14 +210,14 @@ export const PILLARS = [
     ],
   },
   {
-    watermark: 'DEV',
-    title: 'SOFTWARE',
-    description: 'Build responsive web apps and APIs.',
+    watermark: 'AI',
+    title: 'APPLIED AI',
+    description: 'Put AI features into working apps.',
     details: [
-      'React, TypeScript, Vite',
-      'Node.js and Express',
-      'Firebase Auth and Firestore',
-      'Git and GitHub',
+      'Gemini API integration',
+      'Express endpoints',
+      'Firebase data layer',
+      'React interfaces',
     ],
   },
 ];
